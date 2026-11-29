@@ -75,3 +75,17 @@ npm start
 ```powershell
 npm test
 ```
+
+## ส่งการเปลี่ยนแปลงขึ้น Git
+
+รันคำสั่งจากโฟลเดอร์โปรเจกต์ หลังตั้งค่า remote และ branch สำหรับ push แล้ว:
+
+```powershell
+git status
+git add README.md .gitignore server.js public/js/app.js public/styles/app.css public/partials/dialogs.html test/sales-role.test.js
+git diff --cached --name-only
+git commit -m "Update application roles and documentation"
+git push
+```
+
+ตรวจรายชื่อไฟล์ที่จะแนบใน commit ก่อนยืนยันทุกครั้ง และอย่าเพิ่ม `.env` หรือไฟล์ฐานข้อมูล `data\app.sqlite` เข้า Git หากมีไฟล์อื่นที่ต้องการส่ง ให้ระบุ path เพิ่มในคำสั่ง `git add` ตามจริง

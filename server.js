@@ -1161,6 +1161,30 @@ app.get("/api/dashboard", requireAuth, (req, res, next) => {
       .get(from, to);
     const previousSales = db.prepare("SELECT COALESCE(SUM(total), 0) AS value FROM invoices WHERE issue_date BETWEEN ? AND ?")
       .get(previousFrom, previousTo).value;
+    const trendGrouping = period === "year" ? "substr(issue_date, 1, 7)" : "issue_date";
+    const trendRows = db.prepare(`
+      SELECT ${trendGrouping} AS bucket, COALESCE(SUM(total), 0) AS sales
+      FROM invoices WHERE issue_date BETWEEN ? AND ?
+      GROUP BY bucket
+    `).all(from, to);
+    const trendSalesByBucket = new Map(trendRows.map((row) => [row.bucket, row.sales]));
+    const trendBuckets = [];
+    if (period === "year") {
+      for (let month = 1; month <= 12; month += 1) {
+        trendBuckets.push([now.getFullYear(), String(month).padStart(2, "0")].join("-"));
+      }
+    } else {
+      const current = new Date(from + "T00:00:00");
+      const end = new Date(to + "T00:00:00");
+      while (current <= end) {
+        trendBuckets.push(dateIso(current));
+        current.setDate(current.getDate() + 1);
+      }
+    }
+    const salesTrend = trendBuckets.map((bucket) => ({
+      period: bucket,
+      sales: trendSalesByBucket.get(bucket) || 0
+    }));
     const outstanding = db.prepare(`
       SELECT COALESCE(SUM(MAX(0, i.total - COALESCE(p.amount, 0))), 0) AS value, COUNT(*) AS count
       FROM invoices i LEFT JOIN (SELECT invoice_id, SUM(amount) AS amount FROM payments GROUP BY invoice_id) p ON p.invoice_id = i.id
@@ -1176,6 +1200,7 @@ app.get("/api/dashboard", requireAuth, (req, res, next) => {
       sales: sales.value,
       orders: sales.count,
       previousSales: previousSales,
+      salesTrend,
       outstanding: outstanding.value,
       outstandingCount: outstanding.count,
       paid: status.paid,

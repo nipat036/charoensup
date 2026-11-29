@@ -45,7 +45,7 @@
           <div class="dashboard-grid">
             <article class="card">
               <div class="card-heading">
-                <div><div class="card-title">แนวโน้มยอดขาย</div><div class="card-note">ภาพรวมรายรับในช่วงเวลาที่เลือก</div></div>
+                <div><div class="card-title">เปรียบเทียบยอดขาย</div><div class="card-note">ช่วงเวลาที่เลือกเทียบกับช่วงก่อนหน้า</div></div>
                 <button class="button button-light button-small" data-page="reports">ดูรายงาน ↗</button>
               </div>
               <div class="chart-wrap">
@@ -70,6 +70,24 @@
                 <div class="summary-row"><div class="summary-label"><span class="summary-dot gold"></span>รอชำระ</div><div class="summary-value" id="summaryOutstandingValue">฿ 0.00</div></div>
                 <div class="summary-row" id="pendingQuotesRow"><div class="summary-label"><span class="summary-dot blue"></span>ใบเสนอราคาที่ยังไม่แปลง</div><div class="summary-count" id="pendingQuoteCount">0</div></div>
                 <div class="summary-row"><div class="summary-label"><span class="summary-dot red"></span>เกินกำหนด</div><div class="summary-count" id="overdueInvoiceCount">0</div></div>
+              </div>
+            </article>
+            <article class="card sales-trend-card">
+              <div class="card-heading">
+                <div><div class="card-title">แนวโน้มยอดขาย</div><div class="card-note" id="salesTrendCaption">ยอดขายตามวันในช่วงเวลาที่เลือก</div></div>
+              </div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 720 230" role="img" aria-label="กราฟเส้นแสดงยอดขายตามช่วงเวลา">
+                  <line class="chart-grid" x1="70" y1="35" x2="680" y2="35"/>
+                  <line class="chart-grid" x1="70" y1="102" x2="680" y2="102"/>
+                  <line class="chart-grid" x1="70" y1="170" x2="680" y2="170"/>
+                  <text class="chart-label" id="salesTrendMaxLabel" x="8" y="39">฿ 0</text>
+                  <text class="chart-label" id="salesTrendMidLabel" x="8" y="106">฿ 0</text>
+                  <text class="chart-label" x="8" y="174">฿ 0</text>
+                  <path id="salesTrendPath" class="chart-line" d=""/>
+                  <g id="salesTrendPoints"></g>
+                  <g id="salesTrendLabels"></g>
+                </svg>
               </div>
             </article>
           </div>

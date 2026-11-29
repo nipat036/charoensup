@@ -167,6 +167,12 @@ test("Sales, accounting, and store roles are scoped and existing role data migra
   const salesDashboard = await request(baseUrl, "/api/dashboard", { cookie: salesCookie });
   assert.equal(salesDashboard.response.status, 200);
   assert.equal(Object.hasOwn(salesDashboard.payload, "lowStock"), false);
+  assert.equal(salesDashboard.payload.salesTrend.length, new Date().getDate());
+  assert.ok(salesDashboard.payload.salesTrend.every((point) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(point.period) && Number.isFinite(point.sales) && point.sales >= 0
+  ));
+  const yearlySalesDashboard = await request(baseUrl, "/api/dashboard?period=year", { cookie: salesCookie });
+  assert.equal(yearlySalesDashboard.payload.salesTrend.length, 12);
   for (const route of ["/api/auth/users"]) {
     assert.equal((await request(baseUrl, route, { cookie: salesCookie })).response.status, 403, route);
   }

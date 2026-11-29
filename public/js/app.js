@@ -266,10 +266,77 @@
         return new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", year: "numeric" }).format(date);
       }
 
+      function renderSalesTrend(points, period) {
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const path = document.getElementById("salesTrendPath");
+        const circles = document.getElementById("salesTrendPoints");
+        const labels = document.getElementById("salesTrendLabels");
+        circles.replaceChildren();
+        labels.replaceChildren();
+        const values = Array.isArray(points) ? points : [];
+        const maxSales = Math.max(0, ...values.map(function (point) { return Number(point.sales) || 0; }));
+        const scaleMax = maxSales || 1;
+        const left = 70;
+        const right = 680;
+        const top = 35;
+        const bottom = 170;
+        const coordinates = values.map(function (point, index) {
+          const x = values.length < 2 ? (left + right) / 2 : left + index / (values.length - 1) * (right - left);
+          const sales = Number(point.sales) || 0;
+          const y = bottom - sales / scaleMax * (bottom - top);
+          return { x: x, y: y, point: point };
+        });
+        path.setAttribute("d", coordinates.map(function (coordinate, index) {
+          return (index ? "L" : "M") + coordinate.x.toFixed(1) + " " + coordinate.y.toFixed(1);
+        }).join(" "));
+        document.getElementById("salesTrendMaxLabel").textContent = compactMoney(maxSales);
+        document.getElementById("salesTrendMidLabel").textContent = compactMoney(maxSales / 2);
+        document.getElementById("salesTrendCaption").textContent = period === "year"
+          ? "ยอดขายรายเดือนในปีนี้"
+          : period === "week" ? "ยอดขายรายวันในสัปดาห์นี้" : "ยอดขายรายวันในเดือนนี้";
+
+        const tickStep = period === "month" ? Math.max(1, Math.ceil(values.length / 7)) : 1;
+        coordinates.forEach(function (coordinate, index) {
+          const circle = document.createElementNS(svgNamespace, "circle");
+          circle.setAttribute("class", "chart-point");
+          circle.setAttribute("cx", coordinate.x.toFixed(1));
+          circle.setAttribute("cy", coordinate.y.toFixed(1));
+          circle.setAttribute("r", "4");
+          const date = new Date(coordinate.point.period + (period === "year" ? "-01" : "") + "T00:00:00");
+          const pointLabel = period === "year"
+            ? new Intl.DateTimeFormat("th-TH", { month: "short" }).format(date)
+            : period === "week"
+              ? new Intl.DateTimeFormat("th-TH", { weekday: "short" }).format(date)
+              : String(date.getDate());
+          const title = document.createElementNS(svgNamespace, "title");
+          title.textContent = pointLabel + " · " + money(coordinate.point.sales);
+          circle.appendChild(title);
+          circles.appendChild(circle);
+
+          if (period !== "month" || index % tickStep === 0 || index === coordinates.length - 1) {
+            const label = document.createElementNS(svgNamespace, "text");
+            label.setAttribute("class", "chart-label");
+            label.setAttribute("x", coordinate.x.toFixed(1));
+            label.setAttribute("y", "199");
+            label.setAttribute("text-anchor", "middle");
+            label.textContent = pointLabel;
+            labels.appendChild(label);
+          }
+        });
+      }
+
+      function compactMoney(value) {
+        const amount = Number(value) || 0;
+        if (amount >= 1000000) return "฿" + (amount / 1000000).toFixed(1) + "M";
+        if (amount >= 1000) return "฿" + (amount / 1000).toFixed(1) + "k";
+        return "฿" + Math.round(amount).toLocaleString("th-TH");
+      }
+
       function renderDashboard(data, period) {
         const selectedPeriod = period || "month";
         const periodLabel = { month: "เดือนนี้", week: "สัปดาห์นี้", year: "ปีนี้" }[selectedPeriod];
         const comparisonLabel = { month: "เดือนก่อน", week: "สัปดาห์ก่อน", year: "ปีก่อน" }[selectedPeriod];
+        renderSalesTrend(data.salesTrend, selectedPeriod);
         document.getElementById("salesValue").textContent = money(data.sales);
         document.getElementById("salesPeriodLabel").textContent = "ยอดขาย" + periodLabel;
         const difference = Number(data.sales) - Number(data.previousSales || 0);

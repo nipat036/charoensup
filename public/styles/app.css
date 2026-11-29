@@ -606,6 +606,10 @@
     .total-row.grand strong { color: #24262d; }
     .toast { background: #24262d; }
     dialog { border-radius: 15px; }
+    #dashboardPage .sales-trend-card { grid-column: 1 / -1; }
+    #salesTrendPath { stroke: #ef5a3c; }
+    #salesTrendPoints .chart-point { stroke: #ef5a3c; }
+    #salesTrendPoints .chart-point:hover { r: 6; }
 
     @media (max-width: 1180px) {
       .view-nav { margin-left: 18px; }
