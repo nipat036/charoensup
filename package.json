@@ -1,6 +1,6 @@
 {
   "name": "charoensup-wealth-manager",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Local inventory, sales, and document management app",
   "engines": {
