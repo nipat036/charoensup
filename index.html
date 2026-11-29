@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Charoensup | Wealth Manager</title>
+  <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+  <div class="app" id="appShell">
+    <div data-partial="sidebar"></div>
+    <main class="main">
+      <div data-partial="topbar"></div>
+      <div class="content">
+        <div data-partial="pages/dashboard"></div>
+        <div data-partial="pages/accounting"></div>
+        <div data-partial="pages/sales"></div>
+        <div data-partial="pages/quotation"></div>
+        <div data-partial="pages/inventory"></div>
+        <div data-partial="pages/customers"></div>
+        <div data-partial="pages/reports"></div>
+        <div data-partial="pages/users"></div>
+      </div>
+    </main>
+  </div>
+  <div data-partial="dialogs"></div>
+  <script defer src="/js/bootstrap.js"></script>
+</body>
+</html>
