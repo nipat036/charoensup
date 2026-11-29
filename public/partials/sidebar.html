@@ -1,0 +1,38 @@
+<aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div class="brand-copy">
+          <div class="brand-name">CHAROENSUP</div>
+          <div class="brand-sub">WEALTH MANAGER</div>
+        </div>
+      </div>
+      <div class="nav-label">เมนูหลัก</div>
+      <nav class="nav" aria-label="เมนูหลัก">
+        <button class="nav-item active" data-page="dashboard" aria-label="ภาพรวม"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.5 20v-6h5v6"/></svg></span><span class="nav-text">ภาพรวม</span></button>
+        <button class="nav-item" data-page="sales" aria-label="การขายและเอกสาร"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v10M16 7v10M3 12h18"/></svg></span><span class="nav-text">การขายและเอกสาร</span></button>
+        <button class="nav-item" data-page="sales" aria-label="ใบเสนอราคา"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><span class="nav-text">ใบเสนอราคา</span></button>
+        <button class="nav-item" data-page="inventory" aria-label="คลังสินค้า"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="nav-text">คลังสินค้า</span><span class="nav-badge" id="dashboardLowStockBadge">0</span></button>
+        <button class="nav-item" data-page="customers" aria-label="ลูกค้า"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"/></svg></span><span class="nav-text">ลูกค้า</span></button>
+        <button class="nav-item" data-page="accounting" data-accounting-role hidden aria-label="บัญชี"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M8 16h8"/><path d="M15 10v3"/></svg></span><span class="nav-text">ฝ่ายบัญชี</span></button>
+        <button class="nav-item" data-page="reports" data-manager-only data-accounting-access hidden aria-label="รายงาน"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></span><span class="nav-text">รายงาน</span></button>
+      </nav>
+      <div class="nav-label" style="margin-top:24px">ตั้งค่าระบบ</div>
+      <nav class="nav" aria-label="ตั้งค่าระบบ">
+        <button class="nav-item" data-page="users" data-admin-only hidden aria-label="ผู้ใช้และสิทธิ์"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M5.5 20c.5-3.7 2.6-5.5 6.5-5.5s6 1.8 6.5 5.5M2.5 17c.3-2.2 1.5-3.4 3.7-3.7M21.5 17c-.3-2.2-1.5-3.4-3.7-3.7"/></svg></span><span class="nav-text">ผู้ใช้และสิทธิ์</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <strong>ต้องการความช่วยเหลือ?</strong>
+          <p>ดูคู่มือการใช้งาน หรือสอบถามทีมสนับสนุน</p>
+          <button class="help-link" data-toast="กำลังเปิดศูนย์ช่วยเหลือ">ดูศูนย์ช่วยเหลือ →</button>
+        </div>
+        <div class="profile">
+          <div class="avatar">น</div>
+          <div class="profile-copy">
+            <div class="profile-name" id="profileName">ผู้ใช้</div>
+            <div class="profile-role" id="profileRole">ผู้ใช้งาน <span class="user-role-chip">Staff</span></div>
+          </div>
+          <button class="logout-button" id="logoutButton">ออกจากระบบ</button>
+        </div>
+      </div>
+    </aside>

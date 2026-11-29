@@ -1,0 +1,95 @@
+<section class="page active" id="dashboardPage">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow" id="dashboardDate"></div>
+              <h1 id="dashboardGreeting">ภาพรวมธุรกิจ <span aria-hidden="true">☀</span></h1>
+              <div class="subheading">นี่คือภาพรวมธุรกิจของคุณในวันนี้</div>
+            </div>
+            <div class="toolbar">
+              <select class="select" aria-label="ช่วงเวลารายงาน" id="periodFilter">
+                <option value="month">เดือนนี้</option>
+                <option value="week">สัปดาห์นี้</option>
+                <option value="year">ปีนี้</option>
+              </select>
+              <button class="button button-primary" data-action="new-quote"><span style="font-size:16px">＋</span> สร้างใบเสนอราคา</button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <article class="card stat-card">
+              <div class="stat-top"><span id="salesPeriodLabel">ยอดขายเดือนนี้</span><span class="stat-icon icon-green">฿</span></div>
+              <div class="stat-value" id="salesValue">฿ 0.00</div>
+              <div class="stat-foot"><span id="salesComparison">เทียบกับช่วงก่อนหน้า</span></div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span>ใบแจ้งหนี้</span><span class="stat-icon icon-blue">▤</span></div>
+              <div class="stat-value" id="ordersValue">0 รายการ</div>
+              <div class="stat-foot"><span id="ordersComparison">ในช่วงเวลาที่เลือก</span></div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span>ยอดรอชำระ</span><span class="stat-icon icon-orange">◷</span></div>
+              <div class="stat-value" id="outstandingValue">฿ 0.00</div>
+              <div class="stat-foot"><span id="outstandingCount" style="color:#a66a27;font-weight:700">0 ใบแจ้งหนี้</span><span>รอการชำระเงิน</span></div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-top"><span id="fourthStatLabel">สินค้าใกล้หมด</span><span class="stat-icon icon-purple" id="fourthStatIcon">▦</span></div>
+              <div class="stat-value" id="dashboardLowStock">0 รายการ</div>
+              <div class="stat-foot" id="lowStockMetricFoot"><span class="trend down">ต้องตรวจสอบ</span><span>ต่ำกว่าระดับขั้นต่ำ</span></div>
+              <div class="stat-value" id="salesPendingQuotes" hidden>0 รายการ</div>
+              <div class="stat-foot" id="salesQuotesMetricFoot" hidden>ใบเสนอราคาที่ยังไม่แปลง</div>
+              <div class="stat-value" id="accountingPaidValue" hidden>฿ 0.00</div>
+              <div class="stat-foot" id="accountingPaidFoot" hidden>ยอดรับชำระสะสม</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card">
+              <div class="card-heading">
+                <div><div class="card-title">แนวโน้มยอดขาย</div><div class="card-note">ภาพรวมรายรับในช่วงเวลาที่เลือก</div></div>
+                <button class="button button-light button-small" data-page="reports">ดูรายงาน ↗</button>
+              </div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 720 230" role="img" aria-label="กราฟเปรียบเทียบยอดขายจริง">
+                  <line class="chart-grid" x1="90" y1="35" x2="650" y2="35"/><line class="chart-grid" x1="90" y1="100" x2="650" y2="100"/><line class="chart-grid" x1="90" y1="166" x2="650" y2="166"/>
+                  <text class="chart-label" x="20" y="169">฿ 0</text>
+                  <rect id="salesChartCurrent" x="230" y="166" width="100" height="0" rx="8" fill="#4f9b72"/>
+                  <rect id="salesChartPrevious" x="410" y="166" width="100" height="0" rx="8" fill="#a9cbb5"/>
+                  <text class="chart-label" id="salesChartCurrentLabel" x="280" y="195" text-anchor="middle">ช่วงนี้</text>
+                  <text class="chart-label" id="salesChartPreviousLabel" x="460" y="195" text-anchor="middle">ช่วงก่อน</text>
+                </svg>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-heading">
+                <div><div class="card-title">สถานะเอกสาร</div><div class="card-note">สรุปเอกสารการขายทั้งหมด</div></div>
+                <button class="button button-light button-small" data-page="sales" id="dashboardSalesDocs">ดูเอกสาร</button>
+                <button class="button button-light button-small" data-page="accounting" id="dashboardAccounting" hidden>ไปหน้าบัญชี</button>
+              </div>
+              <div class="summary-list">
+                <div class="summary-row"><div class="summary-label"><span class="summary-dot"></span>ชำระแล้ว</div><div class="summary-value" id="paidSalesValue">฿ 0.00</div></div>
+                <div class="summary-row"><div class="summary-label"><span class="summary-dot gold"></span>รอชำระ</div><div class="summary-value" id="summaryOutstandingValue">฿ 0.00</div></div>
+                <div class="summary-row" id="pendingQuotesRow"><div class="summary-label"><span class="summary-dot blue"></span>ใบเสนอราคาที่ยังไม่แปลง</div><div class="summary-count" id="pendingQuoteCount">0</div></div>
+                <div class="summary-row"><div class="summary-label"><span class="summary-dot red"></span>เกินกำหนด</div><div class="summary-count" id="overdueInvoiceCount">0</div></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="card section-card">
+              <div class="card-heading" style="padding-bottom:13px">
+                <div><div class="card-title">สินค้าใกล้หมด</div><div class="card-note">รายการที่ต้องเติมสต็อกโดยเร็ว</div></div>
+                <button class="button button-light button-small" data-page="inventory">คลังสินค้าทั้งหมด</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>สินค้า</th><th>หมวดหมู่</th><th>คงเหลือ</th><th>ขั้นต่ำ</th><th>สถานะ</th></tr></thead>
+                  <tbody id="dashboardLowStockRows"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-heading"><div><div class="card-title">กิจกรรมล่าสุด</div><div class="card-note">รายการเคลื่อนไหวในระบบ</div></div></div>
+              <div class="activity-list" id="dashboardActivityList"></div>
+            </article>
+          </div>
+        </section>
