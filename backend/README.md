@@ -60,6 +60,39 @@ $rng.Dispose()
 python -m uvicorn main:app --reload
 ```
 
+## Run with Docker
+
+Install Docker Desktop, then open PowerShell in `C:\ggs`. Docker Compose runs the FastAPI app and a separate MySQL 8.4 database. The database is stored in a named volume and is not exposed on a host port.
+
+Create a local environment file and fill in unique values for both MySQL passwords, the first Admin password (at least 12 characters), and a random session secret of at least 32 characters:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Generate a session secret in PowerShell:
+
+```powershell
+$bytes = New-Object byte[] 48
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
+$rng.Dispose()
+```
+
+Start the app:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+docker compose logs -f app
+```
+
+Open `http://127.0.0.1:8080/`. The default Docker port is `8080` so it can run alongside a local app on port `8000`; change `APP_PORT` in `.env` if needed. Stop the containers with `docker compose down`. This keeps the MySQL volume; `docker compose down --volumes` permanently deletes the Docker database.
+
+Docker starts with a new, empty MySQL database. It does not import data from XAMPP or `data\app.sqlite`. The `.env` file contains credentials and is excluded from Git; do not commit it.
+
 The first startup creates the SQLModel tables and Admin account. If the database already contains users, it must have at least one active Admin account. The server will stop with an explicit error if it does not.
 
 The legacy file at `..\data\app.sqlite` is left untouched and is not used or imported by the backend.

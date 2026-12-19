@@ -1,0 +1,13 @@
+.git
+.venv
+.venv-*
+**/__pycache__
+**/*.py[cod]
+**/.env
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+mockup
+my_frontend
+node_modules
+dist
