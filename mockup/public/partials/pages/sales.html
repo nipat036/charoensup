@@ -1,0 +1,67 @@
+<section class="page" id="salesPage">
+          <div class="page-heading">
+            <div><div class="eyebrow">การขายและเอกสาร</div><h1>เอกสารการขาย</h1><div class="subheading">ติดตามใบเสนอราคา ใบแจ้งหนี้ การชำระเงิน และการจัดส่ง</div></div>
+            <button class="button button-primary" id="newQuoteButton"><span style="font-size:16px">＋</span> สร้างใบเสนอราคา</button>
+          </div>
+          <article class="card section-card">
+            <div class="doc-tabs" role="tablist" aria-label="ประเภทเอกสาร">
+              <button class="doc-tab active" role="tab" aria-selected="true" data-doc-tab="quotesPanel">ใบเสนอราคา</button>
+              <button class="doc-tab" role="tab" aria-selected="false" data-doc-tab="invoicesPanel">ใบแจ้งหนี้ / ใบเสร็จ</button>
+              <button class="doc-tab" role="tab" aria-selected="false" data-doc-tab="deliveriesPanel">จัดส่งสินค้า</button>
+            </div>
+          </article>
+          <article class="card section-card doc-panel" id="quotesPanel">
+            <div class="table-toolbar">
+              <div class="table-caption">เอกสารทั้งหมด <strong id="docCount" style="color:#39463e">4 รายการ</strong></div>
+              <div class="toolbar">
+                <input class="input search" id="docSearch" type="search" placeholder="ค้นหาเลขที่เอกสาร / ลูกค้า">
+                <select class="select" id="statusFilter" aria-label="กรองตามสถานะ"><option value="">ทุกสถานะ</option><option>รอพิจารณา</option><option>อนุมัติแล้ว</option><option>แปลงเป็นใบแจ้งหนี้</option></select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="docsTable">
+                <thead><tr><th>เลขที่เอกสาร</th><th>ลูกค้า</th><th>วันที่</th><th>วันหมดอายุ</th><th class="text-right">มูลค่ารวม</th><th>สถานะ</th><th></th></tr></thead>
+                <tbody id="docsBody">
+                  <tr data-status="รอพิจารณา"><td class="doc-id">QT-2026-084</td><td>บริษัท สบายดี เทรดดิ้ง</td><td>15 พ.ย. 2569</td><td>30 พ.ย. 2569</td><td class="text-right">฿ 24,610</td><td><span class="status status-pending">รอพิจารณา</span></td><td><button class="button button-light button-small" data-toast="เปิดเอกสาร QT-2026-084">ดูเอกสาร</button></td></tr>
+                  <tr data-status="อนุมัติแล้ว"><td class="doc-id">QT-2026-083</td><td>ร้านบ้านสวน มาร์เก็ต</td><td>14 พ.ย. 2569</td><td>29 พ.ย. 2569</td><td class="text-right">฿ 18,725</td><td><span class="status status-paid">อนุมัติแล้ว</span></td><td><button class="button button-light button-small" data-toast="เปิดเอกสาร QT-2026-083">ดูเอกสาร</button></td></tr>
+                  <tr data-status="แปลงเป็นใบแจ้งหนี้"><td class="doc-id">QT-2026-082</td><td>หจก. เจริญทรัพย์พาณิชย์</td><td>12 พ.ย. 2569</td><td>27 พ.ย. 2569</td><td class="text-right">฿ 42,800</td><td><span class="status status-paid">แปลงเป็นใบแจ้งหนี้</span></td><td><button class="button button-light button-small" data-toast="เปิดเอกสาร QT-2026-082">ดูเอกสาร</button></td></tr>
+                  <tr data-status="รอพิจารณา"><td class="doc-id">QT-2026-081</td><td>บริษัท พูนผล ซัพพลาย</td><td>10 พ.ย. 2569</td><td>25 พ.ย. 2569</td><td class="text-right">฿ 9,630</td><td><span class="status status-pending">รอพิจารณา</span></td><td><button class="button button-light button-small" data-toast="เปิดเอกสาร QT-2026-081">ดูเอกสาร</button></td></tr>
+                </tbody>
+              </table>
+              <div class="empty-note" id="emptyDocs" hidden>ไม่พบเอกสารที่ตรงกับคำค้นหา</div>
+            </div>
+          </article>
+          <article class="card section-card doc-panel" id="invoicesPanel" hidden>
+            <div class="table-toolbar">
+              <div class="table-caption">ใบแจ้งหนี้ <strong id="invoiceCount" style="color:#39463e">3 รายการ</strong></div>
+              <div class="filter-bar"><select class="select" id="invoiceFilter" aria-label="กรองใบแจ้งหนี้"><option value="">ทุกสถานะการชำระ</option><option value="รอชำระ">รอชำระ</option><option value="ชำระแล้ว">ชำระแล้ว</option></select></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>เลขที่เอกสาร</th><th>ลูกค้า</th><th>วันครบกำหนด</th><th class="text-right">ยอดรวม</th><th>สถานะ</th><th>การดำเนินการ</th></tr></thead>
+                <tbody id="invoicesBody">
+                  <tr data-payment="รอชำระ"><td class="doc-id">INV-2026-072</td><td>ร้านบ้านสวน มาร์เก็ต</td><td>20 พ.ย. 2569</td><td class="text-right">฿ 18,725</td><td><span class="status status-pending">รอชำระ</span></td><td><button class="inline-action" data-payment-action>บันทึกชำระ</button></td></tr>
+                  <tr data-payment="รอชำระ"><td class="doc-id">INV-2026-071</td><td>บริษัท สบายดี เทรดดิ้ง</td><td>18 พ.ย. 2569</td><td class="text-right">฿ 12,500</td><td><span class="status status-pending">รอชำระ</span></td><td><button class="inline-action" data-payment-action>บันทึกชำระ</button></td></tr>
+                  <tr data-payment="ชำระแล้ว"><td class="doc-id">INV-2026-070</td><td>หจก. เจริญทรัพย์พาณิชย์</td><td>12 พ.ย. 2569</td><td class="text-right">฿ 42,800</td><td><span class="status status-paid">ชำระแล้ว</span></td><td><button class="inline-action" data-toast="เปิดใบเสร็จรับเงิน RC-2026-061">ดูใบเสร็จ</button></td></tr>
+                </tbody>
+              </table>
+              <div class="empty-note" id="emptyInvoices" hidden>ไม่พบใบแจ้งหนี้ที่ตรงกับสถานะนี้</div>
+            </div>
+          </article>
+          <article class="card section-card doc-panel" id="deliveriesPanel" hidden>
+            <div class="table-toolbar">
+              <div class="table-caption">รายการจัดส่ง <strong id="deliveryCount" style="color:#39463e">3 รายการ</strong></div>
+              <div class="table-caption">ตรวจสต็อกและยืนยันจำนวนที่ส่งได้จริง</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>เลขที่ใบส่งสินค้า</th><th>ลูกค้า</th><th>กำหนดส่ง</th><th>รายการ</th><th>สถานะ</th><th></th></tr></thead>
+                <tbody id="deliveriesBody">
+                  <tr data-delivery-status="รอยืนยัน"><td class="doc-id">DO-2026-041</td><td>บริษัท สบายดี เทรดดิ้ง</td><td>16 พ.ย. 2569</td><td>5 รายการ</td><td><span class="status status-pending">รอยืนยัน</span></td><td><button class="inline-action" data-delivery-action>ยืนยันส่ง</button></td></tr>
+                  <tr data-delivery-status="ขาดส่ง"><td class="doc-id">DO-2026-040</td><td>ร้านบ้านสวน มาร์เก็ต</td><td>15 พ.ย. 2569</td><td>3 รายการ</td><td><span class="status status-overdue">ขาดส่ง 2 รายการ</span></td><td><button class="inline-action" data-delivery-action>ยืนยันส่งส่วนที่เหลือ</button></td></tr>
+                  <tr data-delivery-status="ส่งครบ"><td class="doc-id">DO-2026-039</td><td>หจก. เจริญทรัพย์พาณิชย์</td><td>14 พ.ย. 2569</td><td>4 รายการ</td><td><span class="status status-paid">ส่งครบ</span></td><td><button class="inline-action" data-toast="เปิดใบส่งสินค้า DO-2026-039">ดูเอกสาร</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>

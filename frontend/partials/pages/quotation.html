@@ -1,0 +1,62 @@
+<section class="page" id="quotationPage">
+          <div class="page-heading">
+            <div><div class="eyebrow">การขาย / ใบเสนอราคาใหม่</div><h1>สร้างใบเสนอราคา</h1><div class="subheading">กรอกข้อมูลลูกค้าและรายการสินค้าเพื่อจัดทำเอกสาร</div></div>
+            <button class="button button-light no-print" data-page="sales">← กลับไปยังเอกสาร</button>
+          </div>
+          <div class="quote-layout">
+            <article class="card form-card">
+              <section class="form-section">
+                <div class="form-section-title"><span class="step-num">1</span> ข้อมูลลูกค้า</div>
+                <div class="form-grid">
+                  <div class="field" style="grid-column:1/-1">
+                    <label for="customerInput">ค้นหาหรือเลือกลูกค้า <span style="color:#c85e55">*</span></label>
+                    <div class="customer-search">
+                      <input class="input" id="customerInput" autocomplete="off" placeholder="พิมพ์ชื่อบริษัท / ร้านค้า">
+                      <div class="customer-results" id="customerResults"></div>
+                    </div>
+                    <div class="customer-selected" id="customerSelected"></div>
+                  </div>
+                  <div class="field"><label for="quoteDate">วันที่ออกเอกสาร</label><input class="input" id="quoteDate" type="date" value="2026-11-15"></div>
+                  <div class="field"><label for="validDate">ใช้ได้ถึงวันที่</label><input class="input" id="validDate" type="date" value="2026-11-30"></div>
+                </div>
+              </section>
+              <section class="form-section">
+                <div class="form-section-title"><span class="step-num">2</span> รายการสินค้า</div>
+                <div class="table-wrap">
+                  <table class="item-table">
+                    <thead><tr><th style="width:40%">สินค้า</th><th>หน่วย</th><th>จำนวน</th><th>ราคาต่อหน่วย</th><th>รวม</th><th></th></tr></thead>
+                    <tbody id="itemsBody"></tbody>
+                  </table>
+                </div>
+                <button class="add-line" id="addLine">＋ เพิ่มรายการสินค้า</button>
+              </section>
+              <section class="form-section">
+                <div class="form-section-title"><span class="step-num">3</span> ภาษีมูลค่าเพิ่ม (VAT 7%)</div>
+                <div class="vat-options">
+                  <label class="vat-option"><input type="radio" name="vatMode" value="none"> ไม่คิด VAT</label>
+                  <label class="vat-option"><input type="radio" name="vatMode" value="included"> รวม VAT ในราคา</label>
+                  <label class="vat-option"><input type="radio" name="vatMode" value="excluded" checked> คิด VAT แยกนอก</label>
+                </div>
+              </section>
+              <section class="form-section">
+                <div class="form-section-title">หมายเหตุ</div>
+                <div class="field"><textarea class="input note-area" id="quoteNote" placeholder="เงื่อนไขการชำระเงินหรือรายละเอียดเพิ่มเติม"></textarea></div>
+              </section>
+            </article>
+            <aside>
+              <article class="card totals-card">
+                <div class="totals-heading">สรุปใบเสนอราคา</div>
+                <div class="total-row"><span>ยอดรวมสินค้า</span><strong id="subtotal">฿ 0.00</strong></div>
+                <div class="total-row"><span id="vatLabel">VAT 7%</span><strong id="vatAmount">฿ 0.00</strong></div>
+                <div class="total-row grand"><span>ยอดสุทธิ</span><strong id="grandTotal">฿ 0.00</strong></div>
+                <div class="stock-info"><span>✓</span><span>ใบเสนอราคาจะยัง<strong>ไม่ตัดสต็อก</strong><br>ระบบตรวจสอบและตัดสต็อกเมื่อแปลงเป็นใบแจ้งหนี้</span></div>
+                <div class="totals-actions no-print">
+                  <button class="button button-primary" id="saveQuote">บันทึกใบเสนอราคา</button>
+                  <button class="button button-light" id="printQuote">พิมพ์ / ส่งออก PDF</button>
+                  <button class="button button-light" id="convertInvoice">แปลงเป็นใบแจ้งหนี้</button>
+                </div>
+                <div class="paper-hint">บันทึกแล้วสามารถพิมพ์หรือส่งออกเป็น PDF ได้</div>
+              </article>
+            </aside>
+          </div>
+        </section>

@@ -1,0 +1,50 @@
+<section class="page" id="inventoryPage">
+          <div class="page-heading">
+            <div><div class="eyebrow">สินค้าและคลังสินค้า</div><h1>คลังสินค้า</h1><div class="subheading">ติดตามจำนวนคงเหลือ รับสินค้าเข้า และตรวจสอบการเคลื่อนไหว</div></div>
+            <div class="toolbar">
+              <button class="button button-light" id="openProductDialog" data-admin-only hidden>＋ เพิ่มสินค้า</button>
+              <button class="button button-primary" id="openStockDialog" data-manager-only hidden>＋ รับสินค้าเข้าคลัง</button>
+            </div>
+          </div>
+          <div class="page-kpis">
+            <article class="card mini-kpi"><div class="mini-kpi-label">สินค้าทั้งหมด</div><div class="mini-kpi-value">248 <span style="font-size:11px;font-weight:500;color:#89928c">SKU</span></div><div class="mini-kpi-note">ใน 8 หมวดหมู่</div></article>
+            <article class="card mini-kpi"><div class="mini-kpi-label">มูลค่าสต็อก</div><div class="mini-kpi-value">฿ 1.28M</div><div class="mini-kpi-note">ราคาทุนโดยประมาณ</div></article>
+            <article class="card mini-kpi"><div class="mini-kpi-label">สินค้าใกล้หมด</div><div class="mini-kpi-value" id="inventoryLow">3 <span style="font-size:11px;font-weight:500;color:#89928c">รายการ</span></div><div class="mini-kpi-note">ต่ำกว่าระดับขั้นต่ำ</div></article>
+            <article class="card mini-kpi"><div class="mini-kpi-label">รับเข้าเดือนนี้</div><div class="mini-kpi-value">฿ 186,200</div><div class="mini-kpi-note">จาก 14 รายการรับเข้า</div></article>
+          </div>
+          <article class="card section-card" style="margin-bottom:16px">
+            <div class="table-toolbar">
+              <div><div class="card-title">รายการสินค้า</div><div class="card-note">จำนวนคงเหลือและระดับสต็อกขั้นต่ำ</div></div>
+              <div class="filter-bar">
+                <input class="input search" id="inventorySearch" type="search" placeholder="ค้นหาสินค้า">
+                <select class="select" id="categoryFilter" aria-label="กรองหมวดหมู่"><option value="">ทุกหมวดหมู่</option><option>ของใช้ในบ้าน</option><option>กระดาษ</option><option>ของใช้ส่วนตัว</option><option>ซักล้าง</option></select>
+                <button class="button button-light button-small" id="stockDateReport">สต็อก ณ วันที่</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="inventoryTable">
+                <thead><tr><th>สินค้า</th><th>หมวดหมู่</th><th>หน่วย</th><th>คงเหลือ</th><th>ขั้นต่ำ</th><th>ราคาต่อหน่วย</th><th>สถานะ</th><th></th></tr></thead>
+                <tbody>
+                  <tr data-index="0" data-category="ของใช้ในบ้าน"><td><div class="product"><span class="product-thumb">🧴</span>น้ำยาทำความสะอาด A</div></td><td>ของใช้ในบ้าน</td><td>แพ็ค</td><td class="inventoryQty stock-low">8</td><td>20</td><td>฿ 320</td><td class="inventoryStatus"><span class="status status-overdue">ใกล้หมด</span></td><td><button class="inline-action" data-restock>รับเข้า +10</button></td></tr>
+                  <tr data-index="1" data-category="กระดาษ"><td><div class="product"><span class="product-thumb">🧻</span>กระดาษทิชชู่ 6 ม้วน</div></td><td>กระดาษ</td><td>แพ็ค</td><td class="inventoryQty stock-low">12</td><td>25</td><td>฿ 185</td><td class="inventoryStatus"><span class="status status-pending">ควรสั่งเพิ่ม</span></td><td><button class="inline-action" data-restock>รับเข้า +10</button></td></tr>
+                  <tr data-index="2" data-category="ของใช้ส่วนตัว"><td><div class="product"><span class="product-thumb">🧼</span>สบู่เหลวสมุนไพร</div></td><td>ของใช้ส่วนตัว</td><td>ขวด</td><td class="inventoryQty stock-low">15</td><td>20</td><td>฿ 89</td><td class="inventoryStatus"><span class="status status-pending">ควรสั่งเพิ่ม</span></td><td><button class="inline-action" data-restock>รับเข้า +10</button></td></tr>
+                  <tr data-index="3" data-category="ซักล้าง"><td><div class="product"><span class="product-thumb">🫧</span>ผงซักฟอกสูตรเข้มข้น</div></td><td>ซักล้าง</td><td>ถุง</td><td class="inventoryQty stock-ok">42</td><td>18</td><td>฿ 245</td><td class="inventoryStatus"><span class="status status-paid">ปกติ</span></td><td><button class="inline-action" data-restock>รับเข้า +10</button></td></tr>
+                  <tr data-index="4" data-category="ของใช้ในบ้าน"><td><div class="product"><span class="product-thumb">🧽</span>น้ำยาล้างจาน 3.8 ลิตร</div></td><td>ของใช้ในบ้าน</td><td>แกลลอน</td><td class="inventoryQty stock-ok">36</td><td>15</td><td>฿ 198</td><td class="inventoryStatus"><span class="status status-paid">ปกติ</span></td><td><button class="inline-action" data-restock>รับเข้า +10</button></td></tr>
+                </tbody>
+              </table>
+              <div class="empty-note" id="emptyInventory" hidden>ไม่พบสินค้า</div>
+            </div>
+          </article>
+          <article class="card section-card">
+            <div class="card-heading" style="padding-bottom:12px"><div><div class="card-title">ประวัติการเคลื่อนไหว</div><div class="card-note">รายการรับเข้าและจ่ายออกล่าสุด</div></div><button class="button button-light button-small" data-toast="แสดงประวัติการเคลื่อนไหวทั้งหมด">ดูทั้งหมด</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>วันที่ / เวลา</th><th>สินค้า</th><th>ประเภท</th><th>จำนวน</th><th>อ้างอิง</th><th>ผู้ทำรายการ</th></tr></thead>
+                <tbody id="movementBody">
+                  <tr><td>15 พ.ย. 2569 · 09:12</td><td>น้ำยาทำความสะอาด A</td><td><span class="movement"><span class="movement-symbol movement-in">＋</span>รับเข้า</span></td><td class="stock-ok">+24 แพ็ค</td><td>รับสินค้า PO-2026-031</td><td>สมชาย</td></tr>
+                  <tr><td>15 พ.ย. 2569 · 08:45</td><td>กระดาษทิชชู่ 6 ม้วน</td><td><span class="movement"><span class="movement-symbol movement-out">−</span>จ่ายออก</span></td><td class="stock-low">−6 แพ็ค</td><td>ใบแจ้งหนี้ INV-2026-072</td><td>ระบบ</td></tr>
+                  <tr><td>14 พ.ย. 2569 · 16:20</td><td>ผงซักฟอกสูตรเข้มข้น</td><td><span class="movement"><span class="movement-symbol movement-in">＋</span>รับเข้า</span></td><td class="stock-ok">+18 ถุง</td><td>ปรับยอด ST-2026-018</td><td>นิภัทร</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>

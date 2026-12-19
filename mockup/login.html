@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>เข้าสู่ระบบ | Charoensup Wealth Manager</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b25;
+      --muted: #78827b;
+      --green: #237b55;
+      --green-dark: #15583b;
+      --green-soft: #eaf5ee;
+      font-family: "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; font-size: 14px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .login-screen { min-height: 100vh; display: grid; grid-template-columns: minmax(330px, .95fr) minmax(430px, 1.05fr); }
+    .login-story { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 48px 52px; color: #fff; background: #174e37; }
+    .login-story::before, .login-story::after { position: absolute; width: 370px; height: 370px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; content: ""; }
+    .login-story::before { top: 22%; right: -120px; box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 84px rgba(255,255,255,.02); }
+    .login-story::after { bottom: -240px; left: -170px; }
+    .login-story-brand, .login-story-copy, .login-story-foot { position: relative; z-index: 1; }
+    .login-story-brand { display: flex; align-items: center; gap: 12px; }
+    .login-story-mark { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.26); border-radius: 14px; font-size: 22px; font-weight: 800; }
+    .login-story-name { font-size: 16px; font-weight: 800; letter-spacing: .5px; }
+    .login-story-sub { margin-top: 3px; color: #bed6c6; font-size: 9px; letter-spacing: 1.8px; }
+    .login-story-copy { max-width: 470px; margin: auto 0; padding: 45px 0; }
+    .login-story-copy .eyebrow { color: #b7d9c4; }
+    .login-story-copy h1 { max-width: 450px; margin: 13px 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: -1.5px; }
+    .login-story-copy p { max-width: 400px; color: #c6dbcd; font-size: 13px; line-height: 1.8; }
+    .login-story-points { display: grid; gap: 12px; margin-top: 30px; color: #e4f0e8; font-size: 11px; }
+    .login-story-points span::before { margin-right: 9px; color: #9ed1ae; content: "✓"; font-weight: 800; }
+    .login-story-foot { color: #b6d2c0; font-size: 10px; }
+    .login-panel { display: grid; place-items: center; padding: 35px; }
+    .login-box { width: min(390px, 100%); }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: var(--green); font-size: 21px; font-weight: 800; }
+    .login-mobile-brand { display: none; align-items: center; gap: 9px; margin-bottom: 34px; color: var(--green-dark); font-weight: 800; }
+    .eyebrow { margin-bottom: 6px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.35px; }
+    .login-box h2 { margin: 0; font-size: 26px; letter-spacing: -.5px; }
+    .login-intro { margin: 8px 0 25px; color: var(--muted); font-size: 12px; }
+    .login-fields { display: grid; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field label { color: #657069; font-size: 11px; font-weight: 700; }
+    .input { width: 100%; height: 44px; padding: 0 11px; border: 1px solid #e3e8e3; border-radius: 8px; outline: none; color: #49544d; background: #fff; font-size: 12px; }
+    .input:focus { border-color: #81b69a; box-shadow: 0 0 0 3px rgba(35,123,85,.08); }
+    .password-wrap { position: relative; }
+    .password-wrap .input { padding-right: 53px; }
+    .password-toggle { position: absolute; top: 0; right: 3px; height: 44px; padding: 0 11px; border: 0; color: #77827a; background: transparent; font-size: 10px; }
+    .login-error { display: none; padding: 10px 12px; border-radius: 8px; color: #a34740; background: #fff0ef; font-size: 11px; }
+    .login-error.show { display: block; }
+    .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 0; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .button-primary { color: #fff; background: var(--green); box-shadow: 0 4px 10px rgba(35,123,85,.14); }
+    .button-primary:hover { background: var(--green-dark); }
+    .button:disabled { cursor: wait; opacity: .7; }
+    .login-submit { width: 100%; margin-top: 4px; }
+    .login-footnote { margin-top: 19px; color: #98a19b; text-align: center; font-size: 10px; line-height: 1.6; }
+    @media (max-width: 540px) {
+      .login-screen { grid-template-columns: 1fr; }
+      .login-story { display: none; }
+      .login-panel { min-height: 100vh; padding: 26px; }
+      .login-mobile-brand { display: flex; }
+    }
+
+    :root {
+      --ink: #252a3e;
+      --muted: #858ba0;
+      --green: #7168d7;
+      --green-dark: #4f4b9b;
+      --green-soft: #efefff;
+    }
+    body { background: #eef1f7; }
+    .login-screen { padding: 18px; background: #eef1f7; }
+    .login-story {
+      min-height: calc(100vh - 36px);
+      border-radius: 22px 0 0 22px;
+      background: linear-gradient(145deg, #5b56a8 0%, #403d7e 72%, #4a4692 100%);
+      box-shadow: 0 18px 48px rgba(41,48,82,.12);
+    }
+    .login-story::before { box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 84px rgba(255,255,255,.018); }
+    .login-story-mark { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.06); }
+    .login-story-sub { color: #aaa9d8; }
+    .login-story-copy .eyebrow { color: #aaa8ed; }
+    .login-story-copy p { color: #c7c9dc; }
+    .login-story-points { color: #e6e7f3; }
+    .login-story-points span::before { color: #aaa8ed; }
+    .login-story-foot { color: #a9abc9; }
+    .login-panel {
+      min-height: calc(100vh - 36px);
+      border-radius: 0 22px 22px 0;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(41,48,82,.12);
+    }
+    .brand-mark { background: linear-gradient(145deg, #7770ef, #5b50d9); box-shadow: 0 7px 16px rgba(98,84,231,.22); }
+    .login-mobile-brand { color: #5146ba; }
+    .eyebrow { color: #6254e7; }
+    .input { border-radius: 10px; border-color: #e5e8f1; }
+    .input:focus { border-color: #8d86ea; box-shadow: 0 0 0 3px rgba(98,84,231,.09); }
+    .button-primary { border-radius: 11px; background: linear-gradient(135deg, #7168ec, #5548cf); box-shadow: 0 8px 18px rgba(98,84,231,.18); }
+    .button-primary:hover { background: linear-gradient(135deg, #6258df, #493dc1); }
+    @media (max-width: 540px) {
+      .login-screen { padding: 0; }
+      .login-panel { min-height: 100vh; border-radius: 0; }
+    }
+
+    body { background: #f7f8fa; }
+    .login-screen { background: #f7f8fa; }
+    .login-story {
+      border-radius: 18px 0 0 18px;
+      background: linear-gradient(145deg, #27282d 0%, #17181c 100%);
+    }
+    .login-panel { border-radius: 0 18px 18px 0; }
+    .login-story-mark,
+    .brand-mark {
+      border: 0;
+      border-radius: 50%;
+      background: #ef5a3c;
+      box-shadow: 0 7px 16px rgba(239,90,60,.22);
+    }
+    .login-story-sub,
+    .login-story-foot { color: #a9abb5; }
+    .login-story-copy .eyebrow,
+    .login-story-points span::before { color: #ff967f; }
+    .login-mobile-brand,
+    .eyebrow { color: #ef5a3c; }
+    .button-primary {
+      border-radius: 999px;
+      background: #27282d;
+      box-shadow: 0 7px 16px rgba(36,38,45,.12);
+    }
+    .button-primary:hover { background: #111216; }
+  </style>
+</head>
+<body>
+  <main class="login-screen">
+    <section class="login-story" aria-hidden="true">
+      <div class="login-story-brand">
+        <div class="login-story-mark">C</div>
+        <div><div class="login-story-name">CHAROENSUP</div><div class="login-story-sub">WEALTH MANAGER</div></div>
+      </div>
+      <div class="login-story-copy">
+        <div class="eyebrow">ระบบบริหารจัดการธุรกิจ</div>
+        <h1>จัดการธุรกิจ<br>ได้ในที่เดียว</h1>
+        <p>ดูแลการขาย ลูกค้า สต็อก และเอกสารสำคัญให้เป็นระบบ เชื่อมทุกขั้นตอนการทำงานไว้ในหน้าจอเดียว</p>
+        <div class="login-story-points">
+          <span>จัดการสินค้าและคลังสินค้า</span>
+          <span>ออกใบเสนอราคาและใบแจ้งหนี้</span>
+          <span>ติดตามการชำระเงินและจัดส่ง</span>
+        </div>
+      </div>
+      <div class="login-story-foot">Charoensup Wealth Manager · ระบบภายใน</div>
+    </section>
+    <section class="login-panel">
+      <form class="login-box" id="loginForm">
+        <div class="login-mobile-brand"><span class="brand-mark">C</span> CHAROENSUP</div>
+        <div class="eyebrow">ยินดีต้อนรับกลับ</div>
+        <h2>เข้าสู่ระบบ</h2>
+        <p class="login-intro">กรอกบัญชีผู้ใช้เพื่อเข้าใช้งานระบบจัดการธุรกิจ</p>
+        <div class="login-fields">
+          <div class="field"><label for="loginUsername">ชื่อผู้ใช้</label><input class="input" id="loginUsername" name="username" autocomplete="username" required autofocus></div>
+          <div class="field"><label for="loginPassword">รหัสผ่าน</label><div class="password-wrap"><input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" id="togglePassword" type="button">แสดง</button></div></div>
+          <div class="login-error" id="loginError" role="alert"></div>
+          <button class="button button-primary login-submit" type="submit">เข้าสู่ระบบ</button>
+        </div>
+        <p class="login-footnote">บัญชีผู้ใช้และสิทธิ์การเข้าถึงจัดการโดยผู้ดูแลระบบ</p>
+      </form>
+    </section>
+  </main>
+  <script>
+    (function () {
+      const form = document.getElementById("loginForm");
+      const errorBox = document.getElementById("loginError");
+      const submit = form.querySelector('button[type="submit"]');
+      let csrfToken = "";
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.add("show");
+      }
+
+      async function initializeLogin() {
+        try {
+          const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { Accept: "application/json" } });
+          const sessionInfo = await response.json();
+          if (!response.ok) throw new Error(sessionInfo.error && sessionInfo.error.message || "เชื่อมต่อระบบไม่ได้");
+          csrfToken = sessionInfo.csrfToken;
+          if (sessionInfo.authenticated) window.location.replace("/app");
+        } catch (error) {
+          showError(error.message || "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาโหลดหน้าใหม่");
+        }
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        errorBox.classList.remove("show");
+        submit.disabled = true;
+        try {
+          const response = await fetch("/api/auth/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { Accept: "application/json", "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
+            body: JSON.stringify({
+              username: document.getElementById("loginUsername").value.trim(),
+              password: document.getElementById("loginPassword").value
+            })
+          });
+          const result = await response.json().catch(function () { return {}; });
+          if (!response.ok) throw new Error(result.error && result.error.message || "เกิดข้อผิดพลาดในการเข้าสู่ระบบ");
+          window.location.assign("/app");
+        } catch (error) {
+          showError(error.message || "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง");
+          submit.disabled = false;
+        }
+      });
+
+      document.getElementById("togglePassword").addEventListener("click", function () {
+        const password = document.getElementById("loginPassword");
+        const visible = password.type === "password";
+        password.type = visible ? "text" : "password";
+        this.textContent = visible ? "ซ่อน" : "แสดง";
+      });
+
+      initializeLogin();
+    }());
+  </script>
+</body>
+</html>

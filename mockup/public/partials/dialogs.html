@@ -1,0 +1,88 @@
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="stockDialog">
+    <form class="dialog-content" id="stockForm">
+      <div class="dialog-heading">
+        <div><h2>รับสินค้าเข้าคลัง</h2><p>บันทึกจำนวนสินค้าที่ได้รับและอัปเดตสต็อกคงเหลือ</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="stockDialog" aria-label="ปิด">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field" style="grid-column:1/-1"><label for="stockProduct">สินค้า</label><select class="select" id="stockProduct"></select></div>
+        <div class="field"><label for="stockQuantity">จำนวนที่รับเข้า</label><input class="input" id="stockQuantity" type="number" min="1" value="10" required></div>
+        <div class="field"><label for="stockReference">เลขที่อ้างอิง</label><input class="input" id="stockReference" placeholder="เช่น PO-2026-032"></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog="stockDialog">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกรับสินค้า</button></div>
+    </form>
+  </dialog>
+  <dialog id="customerDialog">
+    <form class="dialog-content" id="customerForm">
+      <div class="dialog-heading">
+        <div><h2>เพิ่มข้อมูลลูกค้า</h2><p>ข้อมูลลูกค้าจะนำไปใช้ในการออกใบเสนอราคาและใบแจ้งหนี้</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="customerDialog" aria-label="ปิด">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field" style="grid-column:1/-1"><label for="newCustomerName">ชื่อบริษัท / ร้านค้า *</label><input class="input" id="newCustomerName" required></div>
+        <div class="field"><label for="newCustomerContact">ชื่อผู้ติดต่อ</label><input class="input" id="newCustomerContact"></div>
+        <div class="field"><label for="newCustomerPhone">เบอร์โทรศัพท์</label><input class="input" id="newCustomerPhone" type="tel"></div>
+        <div class="field"><label for="newCustomerType">ประเภทลูกค้า</label><select class="select" id="newCustomerType"><option value="retail">ร้านค้าปลีก</option><option value="wholesale">ร้านค้าส่ง</option><option value="company">บริษัท</option></select></div>
+        <div class="field"><label for="newCustomerTax">เลขประจำตัวผู้เสียภาษี</label><input class="input" id="newCustomerTax" inputmode="numeric" maxlength="13"></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog="customerDialog">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกลูกค้า</button></div>
+    </form>
+  </dialog>
+  <dialog id="stockWarningDialog">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div><h2>สต็อกไม่เพียงพอ</h2><p>บางรายการมีสินค้าไม่ครบตามจำนวนที่เสนอ</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="stockWarningDialog" aria-label="ปิด">×</button>
+      </div>
+      <div class="stock-info" id="stockWarningItems" style="margin:0"></div>
+      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog="stockWarningDialog">กลับไปแก้จำนวน</button><button class="button button-primary" type="button" id="sendAvailable">แปลงและส่งตามสต็อกที่มี</button></div>
+    </div>
+  </dialog>
+  <dialog id="productDialog">
+    <form class="dialog-content" id="productForm">
+      <div class="dialog-heading">
+        <div><h2 id="productDialogTitle">เพิ่มสินค้า</h2><p>ข้อมูลสินค้าและระดับสต็อกขั้นต่ำ</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="productDialog" aria-label="ปิด">×</button>
+      </div>
+      <input id="productId" type="hidden">
+      <div class="form-grid">
+        <div class="field" style="grid-column:1/-1"><label for="productName">ชื่อสินค้า *</label><input class="input" id="productName" required maxlength="120"></div>
+        <div class="field"><label for="productCategory">หมวดหมู่ *</label><input class="input" id="productCategory" required maxlength="80"></div>
+        <div class="field"><label for="productUnit">หน่วยนับ *</label><input class="input" id="productUnit" required maxlength="30"></div>
+        <div class="field"><label for="productPrice">ราคาต่อหน่วย</label><input class="input" id="productPrice" type="number" min="0" step="0.01" required></div>
+        <div class="field"><label for="productMinimum">สต็อกขั้นต่ำ</label><input class="input" id="productMinimum" type="number" min="0" step="1" required></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog="productDialog">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกสินค้า</button></div>
+    </form>
+  </dialog>
+  <dialog id="paymentDialog">
+    <form class="dialog-content" id="paymentForm">
+      <div class="dialog-heading">
+        <div><h2>บันทึกการรับชำระ</h2><p id="paymentInvoiceLabel">ยอดคงค้างตามใบแจ้งหนี้</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="paymentDialog" aria-label="ปิด">×</button>
+      </div>
+      <input id="paymentInvoiceId" type="hidden">
+      <div class="form-grid">
+        <div class="field"><label for="paymentAmount">จำนวนเงิน *</label><input class="input" id="paymentAmount" type="number" min="0.01" step="0.01" required></div>
+        <div class="field"><label for="paymentDate">วันที่รับชำระ</label><input class="input" id="paymentDate" type="date" required></div>
+        <div class="field" style="grid-column:1/-1"><label for="paymentMethod">ช่องทางชำระ</label><select class="select" id="paymentMethod"><option value="transfer">โอนเงิน</option><option value="cash">เงินสด</option><option value="cheque">เช็ค</option><option value="other">อื่น ๆ</option></select></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog="paymentDialog">ยกเลิก</button><button class="button button-primary" type="submit">บันทึกและออกใบเสร็จ</button></div>
+    </form>
+  </dialog>
+  <dialog id="userDialog">
+    <form class="dialog-content" id="userForm">
+      <div class="dialog-heading">
+        <div><h2>เพิ่มบัญชีผู้ใช้</h2><p>ผู้ใช้ใหม่จะเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านนี้</p></div>
+        <button class="dialog-close" type="button" data-close-dialog="userDialog" aria-label="ปิด">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="newUsername">ชื่อผู้ใช้ *</label><input class="input" id="newUsername" required minlength="3" maxlength="64" pattern="[A-Za-z0-9._-]+"></div>
+        <div class="field"><label for="newDisplayName">ชื่อที่แสดง *</label><input class="input" id="newDisplayName" required maxlength="100"></div>
+        <div class="field" style="grid-column:1/-1"><label for="newUserPassword">รหัสผ่าน (อย่างน้อย 12 ตัวอักษร) *</label><input class="input" id="newUserPassword" type="password" required minlength="12" autocomplete="new-password"></div>
+        <div class="field" style="grid-column:1/-1"><label for="newUserRole">บทบาท</label><select class="select" id="newUserRole"><option value="manager">Manager / Supervisor</option><option value="staff">Staff / Cashier</option><option value="sales">Sales / ฝ่ายขาย</option><option value="accountant">Accountant / ฝ่ายบัญชี</option><option value="store">Store / ฝ่ายคลังสินค้า</option></select></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-light" type="button" data-close-dialog="userDialog">ยกเลิก</button><button class="button button-primary" type="submit">สร้างบัญชี</button></div>
+    </form>
+  </dialog>

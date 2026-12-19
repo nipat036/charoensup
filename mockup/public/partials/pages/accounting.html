@@ -1,0 +1,58 @@
+<section class="page" id="accountingPage">
+  <div class="page-heading">
+    <div><div class="eyebrow">ฝ่ายบัญชี</div><h1>บัญชีและการรับชำระ</h1><div class="subheading">ติดตามใบแจ้งหนี้ รับชำระเงิน และตรวจสอบยอดคงค้าง</div></div>
+  </div>
+  <div class="page-kpis">
+    <article class="card mini-kpi"><div class="mini-kpi-label">ยอดคงค้างรวม</div><div class="mini-kpi-value" id="accountingOutstandingValue">฿ 0.00</div><div class="mini-kpi-note" id="accountingOpenInvoices">0 ใบแจ้งหนี้</div></article>
+    <article class="card mini-kpi"><div class="mini-kpi-label">รับชำระแล้ว</div><div class="mini-kpi-value" id="accountingPaidTotal">฿ 0.00</div><div class="mini-kpi-note">ยอดชำระสะสม</div></article>
+    <article class="card mini-kpi"><div class="mini-kpi-label">เกินกำหนด</div><div class="mini-kpi-value" id="accountingOverdueCount">0 ใบ</div><div class="mini-kpi-note">ใบแจ้งหนี้พ้นกำหนดชำระ</div></article>
+  </div>
+  <article class="card section-card">
+    <div class="doc-tabs" role="tablist" aria-label="ข้อมูลฝ่ายบัญชี">
+      <button class="doc-tab active" role="tab" aria-selected="true" data-accounting-tab="invoices">ใบแจ้งหนี้</button>
+      <button class="doc-tab" role="tab" aria-selected="false" data-accounting-tab="payments">ประวัติรับชำระ / ใบเสร็จ</button>
+      <button class="doc-tab" role="tab" aria-selected="false" data-accounting-tab="balances">ยอดคงค้างรายลูกค้า</button>
+    </div>
+  </article>
+  <article class="card section-card accounting-panel" id="accountingInvoicesPanel">
+    <div class="table-toolbar">
+      <div class="table-caption">ใบแจ้งหนี้ทั้งหมด <strong id="accountingInvoiceCount" style="color:#39463e">0 รายการ</strong></div>
+      <div class="filter-bar">
+        <input class="input search" id="accountingInvoiceSearch" type="search" placeholder="ค้นหาเลขที่ใบแจ้งหนี้ / ลูกค้า">
+        <select class="select" id="accountingInvoiceFilter" aria-label="กรองใบแจ้งหนี้"><option value="">ทุกสถานะ</option><option value="unpaid">รอชำระ</option><option value="partial">ชำระบางส่วน</option><option value="paid">ชำระแล้ว</option></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>เลขที่ใบแจ้งหนี้</th><th>ลูกค้า</th><th>วันที่ออก</th><th>ครบกำหนด</th><th class="text-right">ยอดรวม</th><th class="text-right">ชำระแล้ว</th><th class="text-right">คงเหลือ</th><th>สถานะ</th><th>การดำเนินการ</th></tr></thead>
+        <tbody id="accountingInvoicesBody"></tbody>
+      </table>
+      <div class="empty-note" id="emptyAccountingInvoices" hidden>ไม่พบใบแจ้งหนี้ที่ตรงกับรายการค้นหา</div>
+    </div>
+  </article>
+  <article class="card section-card accounting-panel" id="accountingPaymentsPanel" hidden>
+    <div class="table-toolbar">
+      <div><div class="card-title">ประวัติรับชำระ</div><div class="card-note">แสดงรายการล่าสุดไม่เกิน 500 รายการ</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>เลขที่ใบเสร็จ</th><th>ใบแจ้งหนี้</th><th>ลูกค้า</th><th>วันที่รับชำระ</th><th>ช่องทาง</th><th class="text-right">จำนวนเงิน</th></tr></thead>
+        <tbody id="accountingPaymentsBody"></tbody>
+      </table>
+      <div class="empty-note" id="emptyAccountingPayments" hidden>ยังไม่มีรายการรับชำระ</div>
+    </div>
+  </article>
+  <article class="card section-card accounting-panel" id="accountingBalancesPanel" hidden>
+    <div class="table-toolbar">
+      <div><div class="card-title">ยอดคงค้างแยกตามลูกค้า</div><div class="card-note">แสดงเฉพาะลูกค้าที่มียอดค้างชำระ</div></div>
+      <div class="table-caption">ยอดค้างรวม <strong id="accountingBalanceTotal" style="color:#39463e">฿ 0.00</strong></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ลูกค้า</th><th class="text-right">ใบแจ้งหนี้คงค้าง</th><th class="text-right">ยอดคงค้าง</th></tr></thead>
+        <tbody id="accountingBalancesBody"></tbody>
+      </table>
+      <div class="empty-note" id="emptyAccountingBalances" hidden>ไม่มียอดคงค้าง</div>
+    </div>
+  </article>
+</section>

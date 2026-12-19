@@ -1,0 +1,30 @@
+<section class="page" id="customersPage">
+          <div class="page-heading">
+            <div><div class="eyebrow">ข้อมูลลูกค้า</div><h1>ลูกค้า</h1><div class="subheading">จัดการข้อมูลติดต่อ ประวัติการซื้อ และยอดค้างชำระ</div></div>
+            <button class="button button-primary" id="openCustomerDialog" data-manager-only hidden>＋ เพิ่มลูกค้า</button>
+          </div>
+          <div class="page-kpis">
+            <article class="card mini-kpi"><div class="mini-kpi-label">ลูกค้าทั้งหมด</div><div class="mini-kpi-value" id="customerCount">0 ราย</div><div class="mini-kpi-note">ข้อมูลลูกค้าที่ใช้งานในระบบ</div></article>
+            <article class="card mini-kpi"><div class="mini-kpi-label">ลูกค้าบริษัท</div><div class="mini-kpi-value" id="companyCustomerCount">0 ราย</div><div class="mini-kpi-note">ประเภทบริษัท</div></article>
+            <article class="card mini-kpi"><div class="mini-kpi-label">ร้านค้าปลีกและค้าส่ง</div><div class="mini-kpi-value" id="storeCustomerCount">0 ราย</div><div class="mini-kpi-note">รวมลูกค้าประเภทร้านค้า</div></article>
+            <article class="card mini-kpi"><div class="mini-kpi-label">ยอดค้างชำระ</div><div class="mini-kpi-value" id="customerOutstandingValue">฿ 0.00</div><div class="mini-kpi-note" id="customerOutstandingCount">0 ใบแจ้งหนี้</div></article>
+          </div>
+          <article class="card section-card">
+            <div class="table-toolbar">
+              <div><div class="card-title">รายชื่อลูกค้า</div><div class="card-note">ค้นหาด้วยชื่อ เบอร์โทร หรือเลขผู้เสียภาษี</div></div>
+              <div class="filter-bar"><input class="input search" id="customerSearch" type="search" placeholder="ค้นหาลูกค้า"><select class="select" id="customerTypeFilter" aria-label="ประเภทลูกค้า"><option value="">ทุกประเภท</option><option value="retail">ร้านค้าปลีก</option><option value="wholesale">ร้านค้าส่ง</option><option value="company">บริษัท</option></select></div>
+            </div>
+            <div class="table-wrap">
+              <table id="customersTable">
+                <thead><tr><th>ลูกค้า</th><th>ผู้ติดต่อ</th><th>เบอร์โทร</th><th>ประเภท</th><th>เลขผู้เสียภาษี</th><th class="text-right">ยอดค้าง</th><th>ซื้อครั้งล่าสุด</th><th></th></tr></thead>
+                <tbody id="customersBody">
+                  <tr data-customer-type="บริษัท"><td><div class="product"><span class="product-thumb">🏢</span>บริษัท สบายดี เทรดดิ้ง</div></td><td>วราภรณ์</td><td>02-234-5678</td><td>บริษัท</td><td>0105567012345</td><td class="text-right">฿ 12,500</td><td>15 พ.ย. 2569</td></tr>
+                  <tr data-customer-type="ร้านค้าปลีก"><td><div class="product"><span class="product-thumb">🏪</span>ร้านบ้านสวน มาร์เก็ต</div></td><td>สุชาติ</td><td>081-234-5678</td><td>ร้านค้าปลีก</td><td>—</td><td class="text-right">฿ 18,725</td><td>14 พ.ย. 2569</td></tr>
+                  <tr data-customer-type="ร้านค้าส่ง"><td><div class="product"><span class="product-thumb">🏬</span>หจก. เจริญทรัพย์พาณิชย์</div></td><td>สมพร</td><td>089-555-0182</td><td>ร้านค้าส่ง</td><td>0103555012001</td><td class="text-right">฿ 0</td><td>12 พ.ย. 2569</td></tr>
+                  <tr data-customer-type="บริษัท"><td><div class="product"><span class="product-thumb">🏢</span>บริษัท พูนผล ซัพพลาย</div></td><td>มาลี</td><td>02-555-1240</td><td>บริษัท</td><td>0105567043210</td><td class="text-right">฿ 9,630</td><td>10 พ.ย. 2569</td></tr>
+                </tbody>
+              </table>
+              <div class="empty-note" id="emptyCustomers" hidden>ไม่พบข้อมูลลูกค้า</div>
+            </div>
+          </article>
+        </section>

@@ -1,0 +1,15 @@
+.venv/
+.venv-*/
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/

@@ -1,0 +1,52 @@
+<section class="page" id="reportsPage">
+          <div class="page-heading">
+            <div><div class="eyebrow">วิเคราะห์ธุรกิจ</div><h1 id="reportsHeading">รายงานและเปรียบเทียบ</h1><div class="subheading" id="reportsSubheading">ดูยอดขาย สต็อกย้อนหลัง และแนวโน้มเทียบช่วงเวลา</div></div>
+            <button class="button button-light" id="exportReport">↓ ส่งออกรายงาน</button>
+          </div>
+          <article class="card" style="margin-bottom:16px">
+            <div class="table-toolbar">
+              <div class="filter-bar">
+                <select class="select" id="compareMode" aria-label="ช่วงเปรียบเทียบ"><option value="mom">เปรียบเทียบรายเดือน (MoM)</option><option value="yoy">เปรียบเทียบรายปี (YoY)</option></select>
+                <select class="select" id="reportCategory" aria-label="หมวดหมู่รายงาน"><option value="">ทุกหมวดหมู่</option><option>ของใช้ในบ้าน</option><option>กระดาษ</option><option>ของใช้ส่วนตัว</option></select>
+                <div id="stockReportDateFilter"><input class="input" type="date" id="stockAsOf" aria-label="ดูสต็อก ณ วันที่"></div>
+              </div>
+              <button class="button button-primary button-small" id="applyReport">อัปเดตรายงาน</button>
+            </div>
+          </article>
+          <div class="dashboard-grid">
+            <article class="card" id="stockReportCard">
+              <div class="card-heading"><div><div class="card-title">เปรียบเทียบยอดขาย</div><div class="card-note" id="compareCaption"></div></div></div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 720 230" role="img" aria-label="กราฟเปรียบเทียบยอดขายจริง">
+                  <line class="chart-grid" x1="90" y1="35" x2="650" y2="35"/><line class="chart-grid" x1="90" y1="100" x2="650" y2="100"/><line class="chart-grid" x1="90" y1="166" x2="650" y2="166"/>
+                  <text class="chart-label" x="20" y="169">฿ 0</text>
+                  <rect id="reportChartCurrent" x="230" y="166" width="100" height="0" rx="8" fill="#4f9b72"/>
+                  <rect id="reportChartPrevious" x="410" y="166" width="100" height="0" rx="8" fill="#a9cbb5"/>
+                  <text class="chart-label" id="reportChartCurrentLabel" x="280" y="195" text-anchor="middle">ช่วงนี้</text>
+                  <text class="chart-label" id="reportChartPreviousLabel" x="460" y="195" text-anchor="middle">ช่วงก่อน</text>
+                </svg>
+              </div>
+              <div class="report-summary" style="padding:0 17px 17px">
+                <div class="report-compare"><span>ช่วงเวลาปัจจุบัน</span><strong id="reportCurrentSales">฿ 0.00</strong><small id="reportCurrentNote">ยอดขายรวม · 0 ใบแจ้งหนี้</small></div>
+                <div class="report-compare"><span>ช่วงเวลาเปรียบเทียบ</span><strong id="reportPreviousSales">฿ 0.00</strong><small id="reportPreviousNote">ยอดขายรวม · 0 ใบแจ้งหนี้</small></div>
+                <div class="report-compare"><span>เปลี่ยนแปลง</span><strong id="reportChange" style="color:var(--green)">0.0%</strong><small id="reportChangeNote">ไม่มีการเปลี่ยนแปลง</small></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-heading"><div><div class="card-title">สรุปสต็อกย้อนหลัง</div><div class="card-note" id="stockReportDate"></div></div></div>
+              <div class="summary-list">
+                <div class="summary-row"><div class="summary-label">สินค้าคงเหลือ</div><div class="summary-value" id="reportStockSku">0 SKU</div></div>
+                <div class="summary-row"><div class="summary-label">มูลค่าคงเหลือ</div><div class="summary-value" id="reportStockValue">฿ 0.00</div></div>
+                <div class="summary-row"><div class="summary-label">ต่ำกว่าขั้นต่ำ</div><div class="summary-value" id="reportLowStock" style="color:var(--red)">0 รายการ</div></div>
+                <div class="summary-row"><div class="summary-label">รายการเคลื่อนไหวล่าสุด (สูงสุด 100)</div><div class="summary-value" id="reportMovementCount">0 รายการ</div></div>
+              </div>
+              <div style="padding:0 17px 17px"><button class="button button-light button-small" data-page="inventory">เปิดคลังสินค้า</button></div>
+            </article>
+          </div>
+          <article class="card section-card" style="margin-top:16px">
+            <div class="card-heading" style="padding-bottom:12px"><div><div class="card-title">ยอดขายตามสินค้า</div><div class="card-note">จัดอันดับสินค้าขายดีในช่วงเวลาที่เลือก</div></div></div>
+            <div class="table-wrap"><table><thead><tr><th>สินค้า</th><th>หมวดหมู่</th><th class="text-right">จำนวนที่ขาย</th><th class="text-right">ยอดขาย</th><th class="text-right">สัดส่วน</th></tr></thead>
+              <tbody id="reportProductRows"></tbody>
+            </table></div>
+          </article>
+        </section>
