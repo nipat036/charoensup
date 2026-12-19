@@ -879,6 +879,11 @@
     .total-row.grand strong { color: #1d4ed8; }
     .toast { background: #172033; }
 
+    /* Remove the top application bar */
+    .topbar {
+      display: none;
+    }
+
     /* Collapsible desktop sidebar */
     @media (min-width: 821px) {
       .sidebar {
