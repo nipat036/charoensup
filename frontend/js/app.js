@@ -798,8 +798,7 @@
           actionCell.appendChild(view);
           const action = document.createElement("button");
           action.className = "inline-action";
-          if (delivery.status !== "delivered" && currentUser &&
-              ["admin", "manager", "accountant"].includes(currentUser.role)) {
+          if (delivery.status !== "delivered" && currentUser && currentUser.role === "store") {
             action.dataset.deliveryAction = "";
             action.dataset.deliveryId = delivery.id;
             action.textContent = delivery.status === "partial" ? "ยืนยันส่งส่วนที่เหลือ" : "ยืนยันส่ง";

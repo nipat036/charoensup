@@ -347,7 +347,7 @@ def check_api_role(request: Request, user=Depends(require_user)):
             ("GET", "/api/stock/movements"), ("GET", "/api/stock/as-of"),
             ("POST", "/api/stock/receive"), ("POST", "/api/stock/adjust"),
             ("GET", "/api/reports/stock-monthly"),
-            ("GET", "/api/deliveries"), ("POST", "/api/deliveries"),
+            ("GET", "/api/deliveries"),
         ],
         "accountant": [
             ("GET", "/api/dashboard"), ("GET", "/api/quotes"), ("GET", "/api/customers"),
@@ -890,7 +890,7 @@ def get_delivery(delivery_id: int, db: AppSession = Depends(get_db), _user=Depen
 
 
 @app.post("/api/deliveries/{delivery_id}/confirm")
-def confirm_delivery(delivery_id: int, input: DeliveryConfirmInput, request: Request, db: AppSession = Depends(get_db), user=Depends(require_role("admin", "manager", "accountant", "store"))):
+def confirm_delivery(delivery_id: int, input: DeliveryConfirmInput, request: Request, db: AppSession = Depends(get_db), user=Depends(require_role("store"))):
     require_csrf(request)
     try:
         delivery = row(db, "SELECT * FROM deliveries WHERE id=?", (delivery_id,))

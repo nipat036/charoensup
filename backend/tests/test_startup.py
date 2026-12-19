@@ -1,5 +1,6 @@
 import asyncio
 import calendar
+import inspect
 import json
 import os
 import unittest
@@ -166,6 +167,17 @@ class StartupTests(unittest.TestCase):
 
         with self.assertRaises(main.ApiError):
             main.check_api_role(request("POST", "/api/quotes"), {"role": "accountant"})
+
+    def test_only_store_can_confirm_delivery(self):
+        request = SimpleNamespace(
+            method="POST",
+            url=SimpleNamespace(path="/api/deliveries/12/confirm"),
+        )
+        dependency = inspect.signature(main.confirm_delivery).parameters["user"].default.dependency
+        self.assertEqual(dependency(request, {"role": "store"})["role"], "store")
+        for role in ("admin", "manager", "accountant", "sales", "staff"):
+            with self.subTest(endpoint_role=role), self.assertRaises(main.ApiError):
+                dependency(request, {"role": role})
 
 
 if __name__ == "__main__":
