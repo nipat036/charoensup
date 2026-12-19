@@ -1,0 +1,37 @@
+<section class="page" id="deliveriesPage">
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">ฝ่ายคลังสินค้า</div>
+      <h1>ใบออกส่งของ</h1>
+      <div class="subheading">ตรวจสอบรายการจัดส่ง ยืนยันสินค้า และพิมพ์ใบส่งของ</div>
+    </div>
+  </div>
+  <div class="page-kpis">
+    <article class="card mini-kpi">
+      <div class="mini-kpi-label">รายการทั้งหมด</div>
+      <div class="mini-kpi-value" id="storeDeliveryCount">0 รายการ</div>
+      <div class="mini-kpi-note">ใบส่งสินค้าทั้งหมด</div>
+    </article>
+    <article class="card mini-kpi">
+      <div class="mini-kpi-label">รอจัดส่ง</div>
+      <div class="mini-kpi-value" id="storePendingDeliveryCount">0 รายการ</div>
+      <div class="mini-kpi-note">ยังไม่ยืนยันส่งครบ</div>
+    </article>
+  </div>
+  <article class="card section-card">
+    <div class="table-toolbar">
+      <div>
+        <div class="card-title">รายการใบออกส่งของ</div>
+        <div class="card-note">ยืนยันเฉพาะเมื่อตรวจนับและเตรียมสินค้าเรียบร้อยแล้ว</div>
+      </div>
+      <input class="input search" id="storeDeliverySearch" type="search" placeholder="ค้นหาเลขที่ใบส่ง / ลูกค้า">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>เลขที่ใบส่งสินค้า</th><th>ลูกค้า</th><th>วันที่สร้าง</th><th>รายการค้างส่ง</th><th>สถานะ</th><th>การดำเนินการ</th></tr></thead>
+        <tbody id="storeDeliveriesBody"></tbody>
+      </table>
+      <div class="empty-note" id="emptyStoreDeliveries" hidden>ไม่พบใบออกส่งของที่ตรงกับคำค้นหา</div>
+    </div>
+  </article>
+</section>

@@ -5,13 +5,14 @@
         sales: document.getElementById("salesPage"),
         quotation: document.getElementById("quotationPage"),
         inventory: document.getElementById("inventoryPage"),
+        deliveries: document.getElementById("deliveriesPage"),
         customers: document.getElementById("customersPage"),
         reports: document.getElementById("reportsPage"),
         users: document.getElementById("usersPage")
       };
       const pageTitles = {
         dashboard: "ภาพรวม", accounting: "ฝ่ายบัญชี", sales: "เอกสารการขาย", quotation: "สร้างใบเสนอราคา",
-        inventory: "คลังสินค้า", customers: "ลูกค้า", reports: "รายงาน", users: "ผู้ใช้และสิทธิ์"
+        inventory: "คลังสินค้า", deliveries: "ใบออกส่งของ", customers: "ลูกค้า", reports: "รายงาน", users: "ผู้ใช้และสิทธิ์"
       };
       const toast = document.getElementById("toast");
       let toastTimer;
@@ -87,6 +88,8 @@
           if (currentUser.role === "accountant") {
             navigate("accounting");
             await refreshAccounting();
+          } else if (currentUser.role === "store") {
+            navigate("deliveries");
           }
         } catch (error) {
           if (error.status !== 401) showError(error);
@@ -140,8 +143,8 @@
           showToast("บัญชี Sales ดูได้เฉพาะภาพรวม ลูกค้า ใบเสนอราคา เอกสารขาย และรายงานยอดขาย");
           return;
         }
-        if (currentUser && currentUser.role === "store" && !["dashboard", "inventory", "reports"].includes(pageName)) {
-          showToast("บัญชีฝ่ายคลังดูได้เฉพาะภาพรวม คลังสินค้า และรายงานสต็อก");
+        if (currentUser && currentUser.role === "store" && !["dashboard", "inventory", "deliveries", "reports"].includes(pageName)) {
+          showToast("บัญชีฝ่ายคลังดูได้เฉพาะภาพรวม คลังสินค้า ใบออกส่งของ และรายงานสต็อก");
           return;
         }
         if (currentUser && currentUser.role === "accountant" &&
@@ -809,6 +812,53 @@
         document.getElementById("deliveryCount").textContent = deliveries.length + " รายการ";
       }
 
+      function renderStoreDeliveries(deliveries) {
+        const body = document.getElementById("storeDeliveriesBody");
+        const search = document.getElementById("storeDeliverySearch");
+        body.replaceChildren();
+        const pending = deliveries.filter(function (delivery) { return delivery.status !== "delivered"; });
+        document.getElementById("storeDeliveryCount").textContent = deliveries.length + " รายการ";
+        document.getElementById("storePendingDeliveryCount").textContent = pending.length + " รายการ";
+        const query = search ? search.value.trim().toLowerCase() : "";
+        const visible = deliveries.filter(function (delivery) {
+          return !query || (delivery.deliveryNo + " " + delivery.customerName).toLowerCase().includes(query);
+        });
+        visible.forEach(function (delivery) {
+          const row = document.createElement("tr");
+          row.dataset.deliveryId = delivery.id;
+          addTextCell(row, delivery.deliveryNo, "doc-id");
+          addTextCell(row, delivery.customerName);
+          addTextCell(row, formatDate(delivery.createdAt));
+          addTextCell(row, (delivery.pendingItems ? delivery.pendingItems : 0) + " รายการ");
+          const statusCell = document.createElement("td");
+          const labels = {
+            pending: ["รอจัดส่ง", "status-pending"],
+            partial: ["จัดส่งบางส่วน", "status-overdue"],
+            delivered: ["จัดส่งครบ", "status-paid"]
+          };
+          statusCell.appendChild(statusBadge(labels[delivery.status][0], labels[delivery.status][1]));
+          row.appendChild(statusCell);
+          const actionCell = document.createElement("td");
+          const printButton = document.createElement("button");
+          printButton.className = "inline-action";
+          printButton.dataset.printDocument = "sales";
+          printButton.textContent = "ดู / พิมพ์";
+          actionCell.appendChild(printButton);
+          if (delivery.status !== "delivered") {
+            const confirmButton = document.createElement("button");
+            confirmButton.className = "inline-action";
+            confirmButton.dataset.storeDeliveryAction = "";
+            confirmButton.dataset.deliveryId = delivery.id;
+            confirmButton.textContent = delivery.status === "partial" ? "ยืนยันส่งส่วนที่เหลือ" : "ยืนยันส่ง";
+            confirmButton.style.marginLeft = "5px";
+            actionCell.appendChild(confirmButton);
+          }
+          row.appendChild(actionCell);
+          body.appendChild(row);
+        });
+        document.getElementById("emptyStoreDeliveries").hidden = visible.length !== 0;
+      }
+
       function renderMovements(movements) {
         const body = document.getElementById("movementBody");
         body.replaceChildren();
@@ -859,14 +909,15 @@
         });
         document.querySelectorAll("[data-page]").forEach(function (element) {
           if (isSales && !["dashboard", "sales", "quotation", "customers", "reports"].includes(element.dataset.page)) element.hidden = true;
-          if (isStore && !["dashboard", "inventory", "reports"].includes(element.dataset.page)) element.hidden = true;
+          if (isStore && !["dashboard", "inventory", "deliveries", "reports"].includes(element.dataset.page)) element.hidden = true;
           if (isAccountant && !["dashboard", "sales", "accounting", "customers", "inventory", "reports"].includes(element.dataset.page)) element.hidden = true;
           if (isStaff && !["dashboard", "sales"].includes(element.dataset.page)) element.hidden = true;
+          if (element.hasAttribute("data-store-only") && !isStore) element.hidden = true;
         });
         Object.keys(pages).forEach(function (pageName) {
           pages[pageName].hidden = Boolean(
             (isSales && !["dashboard", "sales", "quotation", "customers", "reports"].includes(pageName)) ||
-            (isStore && !["dashboard", "inventory", "reports"].includes(pageName)) ||
+            (isStore && !["dashboard", "inventory", "deliveries", "reports"].includes(pageName)) ||
             (isAccountant && !["dashboard", "sales", "accounting", "customers", "inventory", "reports"].includes(pageName)) ||
             (isStaff && !["dashboard", "sales"].includes(pageName))
           );
@@ -944,7 +995,8 @@
             api("/api/dashboard?period=" + encodeURIComponent(document.getElementById("periodFilter").value)),
             api("/api/products"),
             api("/api/stock/movements"),
-            api("/api/reports/stock-monthly?month=" + encodeURIComponent(document.getElementById("stockSummaryMonth").value || currentMonthIso()))
+            api("/api/reports/stock-monthly?month=" + encodeURIComponent(document.getElementById("stockSummaryMonth").value || currentMonthIso())),
+            api("/api/deliveries")
           ]);
           renderDashboard(results[0], document.getElementById("periodFilter").value);
           products = results[1];
@@ -953,6 +1005,7 @@
           renderDashboardLowStock();
           renderMovements(results[2]);
           renderMonthlyStock(results[3]);
+          renderStoreDeliveries(results[4]);
           return;
         }
         if (currentUser.role === "accountant") {
@@ -1720,6 +1773,15 @@
         const button = event.target.closest("[data-delivery-action]");
         if (!button) return;
         confirmDelivery(button.dataset.deliveryId, false);
+      });
+      document.getElementById("storeDeliveriesBody").addEventListener("click", function (event) {
+        const button = event.target.closest("[data-store-delivery-action]");
+        if (!button) return;
+        confirmDelivery(button.dataset.deliveryId, false);
+      });
+      document.getElementById("storeDeliverySearch").addEventListener("input", async function () {
+        const deliveries = await api("/api/deliveries").catch(function () { return []; });
+        renderStoreDeliveries(deliveries);
       });
 
       async function confirmDelivery(deliveryId, partial) {
