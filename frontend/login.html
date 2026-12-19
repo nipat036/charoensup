@@ -107,6 +107,53 @@
       .login-screen { padding: 0; }
       .login-panel { min-height: 100vh; border-radius: 0; }
     }
+
+    /* Unified blue visual system */
+    :root {
+      --blue-900: #172554;
+      --blue-800: #1e40af;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-400: #60a5fa;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --ink: #172033;
+      --muted: #6b7280;
+      --green: var(--blue-600);
+      --green-dark: var(--blue-700);
+      --green-soft: var(--blue-50);
+    }
+    body { background: #eff4fb; }
+    .login-story {
+      background: linear-gradient(145deg, var(--blue-700) 0%, var(--blue-800) 58%, var(--blue-900) 100%);
+    }
+    .login-story-sub,
+    .login-story-foot { color: var(--blue-100); }
+    .login-story-copy .eyebrow,
+    .login-story-points span::before { color: #93c5fd; }
+    .login-story-copy p { color: #dbeafe; }
+    .login-story-mark { background: rgba(255,255,255,.12); }
+    .brand-mark {
+      background: linear-gradient(145deg, var(--blue-500), var(--blue-600));
+      box-shadow: 0 7px 16px rgba(37,99,235,.22);
+    }
+    .login-mobile-brand,
+    .eyebrow,
+    .login-submit { color: var(--blue-700); }
+    .input { border-color: #dfe7f3; }
+    .input:focus {
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+    }
+    .button-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+      box-shadow: 0 8px 18px rgba(37,99,235,.18);
+    }
+    .button-primary:hover {
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    }
   </style>
 </head>
 <body>

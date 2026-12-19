@@ -758,6 +758,119 @@
     .chart-point { stroke: #2563eb; }
     #salesTrendPoints .chart-point { stroke: #2563eb; }
     #salesChartCurrent { fill: #2563eb; }
+
+    /* Unified blue visual system */
+    :root {
+      --blue-900: #172554;
+      --blue-800: #1e40af;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-400: #60a5fa;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --green: var(--blue-600);
+      --green-dark: var(--blue-700);
+      --green-soft: var(--blue-50);
+    }
+    .brand-mark,
+    .stat-card:nth-child(3),
+    .profile-dropdown-avatar {
+      background: linear-gradient(145deg, var(--blue-500), var(--blue-600));
+    }
+    .brand-mark { box-shadow: 0 6px 14px rgba(37,99,235,.24); }
+    .nav-item:hover { color: var(--blue-600); background: var(--blue-50); }
+    .nav-item.active,
+    .view-nav-item.active,
+    .doc-tab.active,
+    .button-primary {
+      color: #fff;
+      background: var(--blue-600);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+    }
+    .button-primary {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+      box-shadow: 0 6px 14px rgba(37,99,235,.16);
+    }
+    .button-primary:hover { background: var(--blue-700); }
+    .profile-trigger,
+    .profile-dropdown-avatar,
+    .icon-green,
+    .icon-blue,
+    .icon-orange,
+    .activity-mark,
+    .movement-in,
+    .status-paid,
+    .stock-ok,
+    .step-num,
+    .customer-selected,
+    .vat-option:has(input:checked) {
+      color: var(--blue-700);
+      background: var(--blue-50);
+    }
+    .button-light:hover,
+    .nav-item:hover,
+    .help-link,
+    .add-line,
+    .inline-action,
+    .doc-id,
+    .total-row.grand strong,
+    .stock-info strong,
+    .eyebrow,
+    .trend {
+      color: var(--blue-700);
+      border-color: #93c5fd;
+    }
+    .select:focus,
+    .input:focus,
+    .vat-option:has(input:checked) {
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+    }
+    .icon-purple { color: #4f46e5; background: #eef2ff; }
+    .chart-line,
+    .chart-point,
+    #salesTrendPath,
+    #salesTrendPoints .chart-point { stroke: var(--blue-600); }
+    .chart-point,
+    #salesTrendPoints .chart-point { fill: #fff; }
+    #salesChartCurrent { fill: var(--blue-600); }
+    #salesChartPrevious { fill: #94a3b8; }
+    .summary-dot { background: var(--blue-600); }
+    .summary-dot.gold { background: #38bdf8; }
+    .summary-dot.blue { background: #60a5fa; }
+    .summary-dot.red { background: #f87171; }
+    .status-pending { color: #b45309; background: #fffbeb; }
+    .status-overdue,
+    .stock-low,
+    .movement-out,
+    .logout-button,
+    .profile-menu-action.logout { color: #dc2626; }
+    .status-overdue { background: #fef2f2; }
+    .stock-low,
+    .movement-out { background: #fff1f2; }
+    .document-preview-scroll,
+    dialog::backdrop { background: rgba(30,64,175,.10); }
+    dialog { box-shadow: 0 20px 70px rgba(30,64,175,.18); }
+    #documentPreviewContent .print-header,
+    #documentPreviewContent .print-grand,
+    .print-header,
+    .print-grand { border-bottom-color: var(--blue-800); border-top-color: var(--blue-800); }
+    #documentPreviewContent .print-header,
+    .print-header { border-bottom-width: 2px; border-bottom-style: solid; }
+    #documentPreviewContent .print-doc-title strong,
+    #documentPreviewContent .print-number,
+    .print-doc-title strong,
+    .print-number { color: var(--blue-700); }
+    #documentPreviewContent .print-table th,
+    .print-table th {
+      background: var(--blue-800);
+      color: #fff;
+    }
+    .toast { background: var(--blue-900); }
+    .notification-dot { background: var(--blue-600); }
     #salesChartPrevious { fill: #94a3b8; }
     .status-paid { color: #1d4ed8; background: #eff6ff; }
     .doc-tab.active { color: #fff; background: #2563eb; }

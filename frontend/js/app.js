@@ -512,8 +512,8 @@
           mark.className = "activity-mark";
           mark.textContent = incoming ? "＋" : movement.type === "adjust" ? "↻" : "−";
           if (!incoming) {
-            mark.style.color = "#527ea7";
-            mark.style.background = "#edf4fb";
+            mark.style.color = "#2563eb";
+            mark.style.background = "#eff6ff";
           }
           const text = document.createElement("div");
           text.className = "activity-text";
