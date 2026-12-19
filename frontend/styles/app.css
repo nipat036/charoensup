@@ -878,3 +878,120 @@
     .activity-mark, .movement-in { background: #eff6ff; }
     .total-row.grand strong { color: #1d4ed8; }
     .toast { background: #172033; }
+
+    /* Collapsible desktop sidebar */
+    @media (min-width: 821px) {
+      .sidebar {
+        width: 76px;
+        align-items: stretch;
+        overflow: visible;
+        transition: width .22s ease, box-shadow .22s ease;
+      }
+      .sidebar .brand {
+        width: 56px;
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: width .22s ease;
+      }
+      .sidebar .brand-copy,
+      .sidebar .nav-label,
+      .sidebar .nav-text,
+      .sidebar .nav-badge,
+      .sidebar .help-card,
+      .sidebar .profile-copy,
+      .sidebar .logout-button {
+        display: none;
+      }
+      .sidebar > .nav,
+      .sidebar-bottom {
+        width: 56px;
+        transition: width .22s ease;
+      }
+      .sidebar .nav-item {
+        position: relative;
+        width: 56px;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+        overflow: visible;
+        transition: width .22s ease, padding .22s ease, justify-content .22s ease;
+      }
+      .sidebar .nav-item::after {
+        content: attr(aria-label);
+        position: absolute;
+        left: 64px;
+        top: 50%;
+        z-index: 20;
+        padding: 7px 9px;
+        border: 1px solid #e7edf5;
+        border-radius: 8px;
+        color: #172033;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(30,64,175,.12);
+        font-size: 11px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-4px, -50%);
+        transition: opacity .12s ease, transform .12s ease;
+      }
+      .sidebar .nav-item:hover::after {
+        opacity: 1;
+        transform: translate(0, -50%);
+      }
+      .sidebar .profile {
+        justify-content: center;
+        overflow: hidden;
+      }
+      .sidebar:hover {
+        width: 210px;
+        align-items: stretch;
+        box-shadow: 10px 0 28px rgba(30,64,175,.10);
+      }
+      .sidebar:hover .brand {
+        width: 178px;
+        justify-content: flex-start;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      .sidebar:hover .brand-copy,
+      .sidebar:hover .nav-label,
+      .sidebar:hover .nav-text,
+      .sidebar:hover .nav-badge,
+      .sidebar:hover .help-card,
+      .sidebar:hover .profile-copy,
+      .sidebar:hover .logout-button {
+        display: block;
+      }
+      .sidebar:hover .nav-badge { display: inline-block; }
+      .sidebar:hover > .nav,
+      .sidebar:hover .sidebar-bottom {
+        width: 178px;
+      }
+      .sidebar:hover .nav-item {
+        width: 178px;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0 12px;
+      }
+      .sidebar:hover .nav-item::after {
+        display: none;
+      }
+      .sidebar:hover .profile {
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+      .sidebar:hover .logout-button {
+        display: block;
+        margin-left: auto;
+      }
+      .sidebar:hover .help-card {
+        display: block;
+      }
+    }
