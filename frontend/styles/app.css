@@ -705,3 +705,63 @@
       .stats { grid-template-columns: 1fr; }
       h1 { font-size: 24px; }
     }
+
+    /* Modern blue workspace theme */
+    :root {
+      --ink: #172033;
+      --muted: #718096;
+      --line: #e7edf5;
+      --paper: #fff;
+      --canvas: #f3f6fb;
+      --green: #2563eb;
+      --green-dark: #1d4ed8;
+      --green-soft: #eff6ff;
+      --shadow: 0 8px 24px rgba(30,64,175,.06);
+    }
+    body { background: var(--canvas); }
+    .sidebar { background: #fff; border-right-color: #e4eaf3; }
+    .brand-mark,
+    .stat-card:nth-child(3) { background: linear-gradient(145deg, #3b82f6, #2563eb); }
+    .brand-mark { box-shadow: 0 6px 14px rgba(37,99,235,.24); }
+    .nav-item { color: #7a8599; }
+    .nav-item:hover { color: #2563eb; background: #eff6ff; }
+    .nav-item.active {
+      color: #fff;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 6px 14px rgba(37,99,235,.18);
+    }
+    .main { background: #f3f6fb; }
+    .topbar { border-bottom-color: #e7edf5; }
+    .topbar::before { color: #172033; }
+    .view-nav-item.active {
+      color: #fff;
+      background: #2563eb;
+      box-shadow: 0 5px 14px rgba(37,99,235,.16);
+    }
+    .profile-trigger { color: #1d4ed8; background: #eff6ff; }
+    .profile-dropdown-avatar { color: #2563eb; background: #eff6ff; }
+    .card { border-color: #e8eef7; box-shadow: var(--shadow); }
+    .button-primary { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 6px 14px rgba(37,99,235,.16); }
+    .button-primary:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .button-light:hover { border-color: #93c5fd; color: #1d4ed8; }
+    .select, .input { border-color: #dfe7f3; }
+    .select:focus, .input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(37,99,235,.10); }
+    .icon-green { color: #2563eb; background: #eff6ff; }
+    .icon-blue { color: #2563eb; background: #eaf2ff; }
+    .icon-orange { color: #2563eb; background: #eaf2ff; }
+    .icon-purple { color: #6d28d9; background: #f3efff; }
+    .summary-dot { background: #2563eb; }
+    .summary-dot.gold { background: #38bdf8; }
+    .summary-dot.blue { background: #60a5fa; }
+    .summary-dot.red { background: #f87171; }
+    .chart-line, #salesTrendPath { stroke: #2563eb; }
+    .chart-point { stroke: #2563eb; }
+    #salesTrendPoints .chart-point { stroke: #2563eb; }
+    #salesChartCurrent { fill: #2563eb; }
+    #salesChartPrevious { fill: #94a3b8; }
+    .status-paid { color: #1d4ed8; background: #eff6ff; }
+    .doc-tab.active { color: #fff; background: #2563eb; }
+    .doc-id, .stock-ok, .activity-mark, .movement-in, .trend { color: #2563eb; }
+    .activity-mark, .movement-in { background: #eff6ff; }
+    .total-row.grand strong { color: #1d4ed8; }
+    .toast { background: #172033; }

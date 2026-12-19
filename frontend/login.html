@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f4">
+  <meta name="theme-color" content="#2563eb">
   <title>เข้าสู่ระบบ | Charoensup Wealth Manager</title>
   <style>
     :root {
@@ -68,74 +68,45 @@
     }
 
     :root {
-      --ink: #252a3e;
-      --muted: #858ba0;
-      --green: #7168d7;
-      --green-dark: #4f4b9b;
-      --green-soft: #efefff;
+      --ink: #172033;
+      --muted: #6b7280;
+      --green: #2563eb;
+      --green-dark: #1d4ed8;
+      --green-soft: #eff6ff;
     }
-    body { background: #eef1f7; }
-    .login-screen { padding: 18px; background: #eef1f7; }
+    body { background: #eff4fb; }
+    .login-screen { padding: 18px; background: #eff4fb; }
     .login-story {
       min-height: calc(100vh - 36px);
       border-radius: 22px 0 0 22px;
-      background: linear-gradient(145deg, #5b56a8 0%, #403d7e 72%, #4a4692 100%);
-      box-shadow: 0 18px 48px rgba(41,48,82,.12);
+      background: linear-gradient(145deg, #1d4ed8 0%, #1e40af 58%, #172554 100%);
+      box-shadow: 0 18px 48px rgba(30,64,175,.14);
     }
     .login-story::before { box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 84px rgba(255,255,255,.018); }
-    .login-story-mark { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.06); }
-    .login-story-sub { color: #aaa9d8; }
-    .login-story-copy .eyebrow { color: #aaa8ed; }
-    .login-story-copy p { color: #c7c9dc; }
-    .login-story-points { color: #e6e7f3; }
-    .login-story-points span::before { color: #aaa8ed; }
-    .login-story-foot { color: #a9abc9; }
+    .login-story-mark { border: 0; border-radius: 50%; background: rgba(255,255,255,.12); }
+    .login-story-sub { color: #bcd4ff; }
+    .login-story-copy .eyebrow { color: #93c5fd; }
+    .login-story-copy p { color: #dbeafe; }
+    .login-story-points { color: #eff6ff; }
+    .login-story-points span::before { color: #93c5fd; }
+    .login-story-foot { color: #bfdbfe; }
     .login-panel {
       min-height: calc(100vh - 36px);
       border-radius: 0 22px 22px 0;
       background: #fff;
-      box-shadow: 0 18px 48px rgba(41,48,82,.12);
+      box-shadow: 0 18px 48px rgba(30,64,175,.10);
     }
-    .brand-mark { background: linear-gradient(145deg, #7770ef, #5b50d9); box-shadow: 0 7px 16px rgba(98,84,231,.22); }
-    .login-mobile-brand { color: #5146ba; }
-    .eyebrow { color: #6254e7; }
-    .input { border-radius: 10px; border-color: #e5e8f1; }
-    .input:focus { border-color: #8d86ea; box-shadow: 0 0 0 3px rgba(98,84,231,.09); }
-    .button-primary { border-radius: 11px; background: linear-gradient(135deg, #7168ec, #5548cf); box-shadow: 0 8px 18px rgba(98,84,231,.18); }
-    .button-primary:hover { background: linear-gradient(135deg, #6258df, #493dc1); }
+    .brand-mark { background: linear-gradient(145deg, #3b82f6, #2563eb); box-shadow: 0 7px 16px rgba(37,99,235,.22); }
+    .login-mobile-brand { color: #1d4ed8; }
+    .eyebrow { color: #2563eb; }
+    .input { border-radius: 10px; border-color: #dfe7f3; }
+    .input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(37,99,235,.10); }
+    .button-primary { border-radius: 11px; background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 8px 18px rgba(37,99,235,.18); }
+    .button-primary:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
     @media (max-width: 540px) {
       .login-screen { padding: 0; }
       .login-panel { min-height: 100vh; border-radius: 0; }
     }
-
-    body { background: #f7f8fa; }
-    .login-screen { background: #f7f8fa; }
-    .login-story {
-      border-radius: 18px 0 0 18px;
-      background: linear-gradient(145deg, #27282d 0%, #17181c 100%);
-    }
-    .login-panel { border-radius: 0 18px 18px 0; }
-    .login-story-mark,
-    .brand-mark {
-      border: 0;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #966cff, #6844d6);
-      box-shadow: 0 7px 18px rgba(119,82,221,.3);
-    }
-    .login-story-sub,
-    .login-story-foot { color: #a9abb5; }
-    .login-story-copy .eyebrow,
-    .login-story-points span::before { color: #b59aff; }
-    .login-mobile-brand,
-    .eyebrow { color: #704bd2; }
-    .login-story { background: linear-gradient(145deg, #25222f 0%, #131218 100%); }
-    .button-primary {
-      border-radius: 999px;
-      background: linear-gradient(135deg, #7955e7, #5c3fc4);
-      box-shadow: 0 8px 18px rgba(98,70,202,.22);
-    }
-    .button-primary:hover { background: linear-gradient(135deg, #6845d5, #4f34b4); }
-    .input:focus { border-color: #9c83e9; box-shadow: 0 0 0 3px rgba(112,75,210,.1); }
   </style>
 </head>
 <body>
