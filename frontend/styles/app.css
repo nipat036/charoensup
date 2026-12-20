@@ -848,6 +848,8 @@
     .movement-out,
     .logout-button,
     .profile-menu-action.logout { color: #dc2626; }
+    #inventoryTable .product-delete-action { color: #b91c1c; border-color: #fecaca; }
+    #inventoryTable .product-delete-action:hover { background: #fef2f2; border-color: #fca5a5; }
     .status-overdue { background: #fef2f2; }
     .stock-low,
     .movement-out { background: #fff1f2; }
@@ -999,4 +1001,54 @@
       .sidebar:hover .help-card {
         display: block;
       }
+    }
+
+    @media print {
+      body.print-report .app { display: block !important; }
+      body.print-report .sidebar,
+      body.print-report .topbar,
+      body.print-report .toast { display: none !important; }
+      body.print-report .page { display: none !important; }
+      body.print-report #reportsPage { display: block !important; }
+      body.print-report .main { min-height: 0 !important; margin: 0 !important; }
+      body.print-report .content { max-width: none !important; padding: 0 !important; }
+      body.print-report #reportsPage .page-heading {
+        display: block !important;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #2563eb;
+      }
+      body.print-report #reportsPage .page-heading > .button,
+      body.print-report #reportsPage .table-toolbar,
+      body.print-report #reportsPage [data-page] { display: none !important; }
+      body.print-report #reportsPage .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 12px;
+      }
+      body.print-report #reportsPage .card {
+        break-inside: avoid;
+        border: 1px solid #dbe3ee !important;
+        border-radius: 8px;
+        box-shadow: none !important;
+      }
+      body.print-report #reportsPage .card-heading { padding: 12px 12px 0; }
+      body.print-report #reportsPage .chart-wrap { height: 180px; }
+      body.print-report #reportsPage .report-summary { gap: 7px; }
+      body.print-report #reportsPage .report-compare { padding: 9px; }
+      body.print-report #reportsPage .report-compare strong { font-size: 12px; }
+      body.print-report #reportsPage #reportProductCard { margin-top: 12px !important; }
+      body.print-report #reportsPage .table-wrap { overflow: visible; }
+      body.print-report #reportsPage table { width: 100%; border-collapse: collapse; font-size: 10px; }
+      body.print-report #reportsPage th,
+      body.print-report #reportsPage td {
+        padding: 7px 8px;
+        border: 1px solid #dbe3ee;
+      }
+      body.print-report #reportsPage th {
+        color: #172554;
+        background: #eff6ff !important;
+      }
+      body.print-report #reportsPage .chart-grid { stroke: #dbe3ee; }
+      body.print-report #reportsPage .chart-label { fill: #475569; }
     }

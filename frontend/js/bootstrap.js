@@ -9,7 +9,7 @@
   }));
 
   const application = document.createElement("script");
-  application.src = "/js/app.js";
+  application.src = "/js/app.js?v=20261220g";
   application.onerror = function () {
     showLoadError("โหลดสคริปต์ของระบบไม่สำเร็จ");
   };

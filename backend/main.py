@@ -341,6 +341,7 @@ def check_api_role(request: Request, user=Depends(require_user)):
             ("GET", "/api/products"), ("GET", "/api/categories"), ("POST", "/api/quotes"),
             ("POST", "/api/customers"), ("PUT", "/api/customers"),
             ("GET", "/api/invoices"), ("GET", "/api/deliveries"), ("GET", "/api/reports/sales"),
+            ("GET", "/api/stock/as-of"), ("GET", "/api/stock/movements"),
         ],
         "store": [
             ("GET", "/api/dashboard"), ("GET", "/api/products"), ("GET", "/api/categories"),
@@ -445,6 +446,33 @@ def update_product(product_id: int, input: ProductInput, request: Request, db: A
 @app.delete("/api/products/{product_id}")
 def delete_product(product_id: int, request: Request, db: AppSession = Depends(get_db), _user=Depends(require_role("admin"))):
     require_csrf(request)
+    product = row(db, "SELECT id,stock FROM products WHERE id=? AND active=1", (product_id,))
+    if not product:
+        raise ApiError(404, "NOT_FOUND", "ไม่พบสินค้า")
+    references = row(db, """
+        SELECT
+          (SELECT COUNT(*) FROM quotation_items WHERE product_id=?) AS quotationItems,
+          (SELECT COUNT(*) FROM invoice_items WHERE product_id=?) AS invoiceItems,
+          (SELECT COUNT(*) FROM stock_movements WHERE product_id=?) AS stockMovements
+    """, (product_id, product_id, product_id))
+    if any(references[key] for key in ("quotationItems", "invoiceItems", "stockMovements")):
+        raise ApiError(409, "PRODUCT_IN_USE", "ลบสินค้าไม่ได้เนื่องจากมีประวัติเอกสารหรือสต็อก กรุณาใช้ปิดใช้งานแทน")
+    if product["stock"]:
+        raise ApiError(409, "PRODUCT_HAS_STOCK", "ลบสินค้าไม่ได้เนื่องจากยังมีสินค้าคงเหลือ กรุณาใช้ปิดใช้งานแทน")
+    try:
+        cursor = db.execute("DELETE FROM products WHERE id=? AND active=1", (product_id,))
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise ApiError(409, "PRODUCT_IN_USE", "ลบสินค้าไม่ได้เนื่องจากมีประวัติเอกสารหรือสต็อก กรุณาใช้ปิดใช้งานแทน") from None
+    if not cursor.rowcount:
+        raise ApiError(404, "NOT_FOUND", "ไม่พบสินค้า")
+    return {"ok": True}
+
+
+@app.post("/api/products/{product_id}/deactivate")
+def deactivate_product(product_id: int, request: Request, db: AppSession = Depends(get_db), _user=Depends(require_role("admin"))):
+    require_csrf(request)
     cursor = db.execute("UPDATE products SET active=0 WHERE id=? AND active=1", (product_id,))
     db.commit()
     if not cursor.rowcount:
@@ -499,18 +527,19 @@ def adjust_stock(input: StockAdjustInput, request: Request, db: AppSession = Dep
 
 
 @app.get("/api/stock/movements")
-def stock_movements(db: AppSession = Depends(get_db), _user=Depends(require_role("admin", "manager", "store", "accountant"))):
+def stock_movements(db: AppSession = Depends(get_db), _user=Depends(require_role("admin", "manager", "store", "accountant", "sales"))):
+    limit = 3 if _user["role"] == "sales" else 100
     return rows(db, """
         SELECT m.id, m.movement_type AS type, m.quantity_delta AS quantityDelta, m.reference,
           m.created_at AS createdAt, p.name AS productName, p.unit, u.display_name AS userName
         FROM stock_movements m JOIN products p ON p.id=m.product_id
         LEFT JOIN users u ON u.id=m.user_id
-        ORDER BY m.id DESC LIMIT 100
-    """)
+        ORDER BY m.id DESC LIMIT ?
+    """, (limit,))
 
 
 @app.get("/api/stock/as-of")
-def stock_as_of(date: str, db: AppSession = Depends(get_db), _user=Depends(require_role("admin", "manager", "store", "accountant"))):
+def stock_as_of(date: str, db: AppSession = Depends(get_db), _user=Depends(require_role("admin", "manager", "store", "accountant", "sales"))):
     if len(date) != 10:
         raise ApiError(400, "VALIDATION_ERROR", "กรุณาตรวจสอบข้อมูลที่กรอก")
     try:
@@ -890,7 +919,7 @@ def get_delivery(delivery_id: int, db: AppSession = Depends(get_db), _user=Depen
 
 
 @app.post("/api/deliveries/{delivery_id}/confirm")
-def confirm_delivery(delivery_id: int, input: DeliveryConfirmInput, request: Request, db: AppSession = Depends(get_db), user=Depends(require_role("store"))):
+def confirm_delivery(delivery_id: int, input: DeliveryConfirmInput, request: Request, db: AppSession = Depends(get_db), user=Depends(require_role("admin", "store"))):
     require_csrf(request)
     try:
         delivery = row(db, "SELECT * FROM deliveries WHERE id=?", (delivery_id,))

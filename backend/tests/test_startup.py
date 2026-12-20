@@ -159,6 +159,12 @@ class StartupTests(unittest.TestCase):
         sales_customer = request("POST", "/api/customers")
         self.assertEqual(main.check_api_role(sales_customer, {"role": "sales"})["role"], "sales")
 
+        sales_movements = request("GET", "/api/stock/movements")
+        self.assertEqual(main.check_api_role(sales_movements, {"role": "sales"})["role"], "sales")
+
+        sales_stock_as_of = request("GET", "/api/stock/as-of")
+        self.assertEqual(main.check_api_role(sales_stock_as_of, {"role": "sales"})["role"], "sales")
+
         store_stock = request("POST", "/api/stock/adjust")
         self.assertEqual(main.check_api_role(store_stock, {"role": "store"})["role"], "store")
 
@@ -168,14 +174,113 @@ class StartupTests(unittest.TestCase):
         with self.assertRaises(main.ApiError):
             main.check_api_role(request("POST", "/api/quotes"), {"role": "accountant"})
 
-    def test_only_store_can_confirm_delivery(self):
+    def test_sales_can_read_only_three_recent_stock_movements(self):
+        request = SimpleNamespace(method="GET", url=SimpleNamespace(path="/api/stock/movements"))
+        dependency = inspect.signature(main.stock_movements).parameters["_user"].default.dependency
+        self.assertEqual(dependency(request, {"role": "sales"})["role"], "sales")
+        with patch.object(main, "rows", return_value=[]) as query_rows:
+            main.stock_movements(None, {"role": "sales"})
+            self.assertEqual(query_rows.call_args.args[2], (3,))
+            main.stock_movements(None, {"role": "admin"})
+            self.assertEqual(query_rows.call_args.args[2], (100,))
+
+    def test_sales_can_read_historical_stock_without_write_access(self):
+        request = SimpleNamespace(method="GET", url=SimpleNamespace(path="/api/stock/as-of"))
+        dependency = inspect.signature(main.stock_as_of).parameters["_user"].default.dependency
+        self.assertEqual(dependency(request, {"role": "sales"})["role"], "sales")
+        with self.assertRaises(main.ApiError):
+            main.check_api_role(
+                SimpleNamespace(method="POST", url=SimpleNamespace(path="/api/stock/adjust")),
+                {"role": "sales"},
+            )
+
+    def test_delete_product_blocks_products_with_history(self):
+        request = SimpleNamespace()
+        with patch.object(main, "require_csrf"), patch.object(
+            main,
+            "row",
+            side_effect=[
+                {"id": 7, "stock": 0},
+                {"quotationItems": 0, "invoiceItems": 1, "stockMovements": 0},
+            ],
+        ):
+            with self.assertRaises(main.ApiError):
+                main.delete_product(7, request, None, {"role": "admin"})
+
+    def test_delete_product_blocks_nonzero_stock(self):
+        request = SimpleNamespace()
+        with patch.object(main, "require_csrf"), patch.object(
+            main,
+            "row",
+            side_effect=[
+                {"id": 7, "stock": 2},
+                {"quotationItems": 0, "invoiceItems": 0, "stockMovements": 0},
+            ],
+        ):
+            with self.assertRaises(main.ApiError):
+                main.delete_product(7, request, None, {"role": "admin"})
+
+    def test_delete_product_removes_only_unused_zero_stock_products(self):
+        class ProductSession:
+            def __init__(self):
+                self.statement = None
+                self.committed = False
+
+            def execute(self, statement, params):
+                self.statement = statement
+                self.params = params
+                return SimpleNamespace(rowcount=1)
+
+            def commit(self):
+                self.committed = True
+
+        session = ProductSession()
+        request = SimpleNamespace()
+        with patch.object(main, "require_csrf"), patch.object(
+            main,
+            "row",
+            side_effect=[
+                {"id": 7, "stock": 0},
+                {"quotationItems": 0, "invoiceItems": 0, "stockMovements": 0},
+            ],
+        ):
+            result = main.delete_product(7, request, session, {"role": "admin"})
+
+        self.assertEqual(result, {"ok": True})
+        self.assertIn("DELETE FROM products", session.statement)
+        self.assertEqual(session.params, (7,))
+        self.assertTrue(session.committed)
+
+    def test_product_deactivation_remains_a_soft_delete(self):
+        class ProductSession:
+            def __init__(self):
+                self.statement = None
+                self.committed = False
+
+            def execute(self, statement, params):
+                self.statement = statement
+                return SimpleNamespace(rowcount=1)
+
+            def commit(self):
+                self.committed = True
+
+        session = ProductSession()
+        with patch.object(main, "require_csrf"):
+            result = main.deactivate_product(7, SimpleNamespace(), session, {"role": "admin"})
+
+        self.assertEqual(result, {"ok": True})
+        self.assertIn("UPDATE products SET active=0", session.statement)
+        self.assertTrue(session.committed)
+
+    def test_admin_and_store_can_confirm_delivery(self):
         request = SimpleNamespace(
             method="POST",
             url=SimpleNamespace(path="/api/deliveries/12/confirm"),
         )
         dependency = inspect.signature(main.confirm_delivery).parameters["user"].default.dependency
         self.assertEqual(dependency(request, {"role": "store"})["role"], "store")
-        for role in ("admin", "manager", "accountant", "sales", "staff"):
+        self.assertEqual(dependency(request, {"role": "admin"})["role"], "admin")
+        for role in ("manager", "accountant", "sales", "staff"):
             with self.subTest(endpoint_role=role), self.assertRaises(main.ApiError):
                 dependency(request, {"role": role})
 

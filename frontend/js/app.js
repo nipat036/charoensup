@@ -582,10 +582,16 @@
             actions.appendChild(edit);
             const remove = document.createElement("button");
             remove.className = "inline-action";
-            remove.dataset.productDelete = "";
+            remove.dataset.productDeactivate = "";
             remove.style.marginLeft = "5px";
             remove.textContent = "ปิดใช้งาน";
             actions.appendChild(remove);
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "inline-action product-delete-action";
+            deleteButton.dataset.productDelete = "";
+            deleteButton.style.marginLeft = "5px";
+            deleteButton.textContent = "ลบ";
+            actions.appendChild(deleteButton);
           }
           row.appendChild(actions);
           body.appendChild(row);
@@ -726,9 +732,10 @@
         filterDocs();
       }
 
-      function renderInvoices(invoices, normalDocumentTable) {
+      function renderInvoices(invoices, normalDocumentTable, accountingTable) {
         const isAccountant = currentUser && currentUser.role === "accountant";
-        const body = document.getElementById(isAccountant && !normalDocumentTable ? "accountingInvoicesBody" : "invoicesBody");
+        const useAccountingTable = Boolean(accountingTable) || (isAccountant && !normalDocumentTable);
+        const body = document.getElementById(useAccountingTable ? "accountingInvoicesBody" : "invoicesBody");
         body.replaceChildren();
         const labels = { unpaid: ["รอชำระ", "status-pending"], partial: ["ชำระบางส่วน", "status-pending"], paid: ["ชำระแล้ว", "status-paid"] };
         invoices.forEach(function (invoice) {
@@ -737,10 +744,10 @@
           row.dataset.invoiceId = invoice.id;
           addTextCell(row, invoice.invoiceNo, "doc-id");
           addTextCell(row, invoice.customerName);
-          if (isAccountant) addTextCell(row, formatDate(invoice.issueDate));
+          if (useAccountingTable) addTextCell(row, formatDate(invoice.issueDate));
           addTextCell(row, formatDate(invoice.dueDate));
           addTextCell(row, money(invoice.total), "text-right");
-          if (isAccountant && !normalDocumentTable) {
+          if (useAccountingTable) {
             addTextCell(row, money(invoice.paid), "text-right");
             addTextCell(row, money(invoice.balance), "text-right");
           }
@@ -766,7 +773,7 @@
           row.appendChild(actionCell);
           body.appendChild(row);
         });
-        if (isAccountant && !normalDocumentTable) {
+        if (useAccountingTable) {
           document.getElementById("accountingInvoiceCount").textContent = invoices.length + " รายการ";
           filterAccountingInvoices();
         } else {
@@ -798,7 +805,7 @@
           actionCell.appendChild(view);
           const action = document.createElement("button");
           action.className = "inline-action";
-          if (delivery.status !== "delivered" && currentUser && currentUser.role === "store") {
+          if (delivery.status !== "delivered" && currentUser && ["admin", "store"].includes(currentUser.role)) {
             action.dataset.deliveryAction = "";
             action.dataset.deliveryId = delivery.id;
             action.textContent = delivery.status === "partial" ? "ยืนยันส่งส่วนที่เหลือ" : "ยืนยันส่ง";
@@ -937,7 +944,7 @@
         document.getElementById("openStockDialog").hidden = !canManage && !isStore;
         document.getElementById("openStockAdjustDialog").hidden = !canManage && !isStore;
         document.getElementById("stockDateReport").hidden = Boolean(isStore);
-        document.querySelectorAll("#dashboardPage .lower-grid").forEach(function (element) { element.hidden = Boolean(isSales || isAccountant); });
+        document.querySelectorAll("#dashboardPage .lower-grid").forEach(function (element) { element.hidden = Boolean(isAccountant); });
         document.getElementById("pendingQuotesRow").hidden = Boolean(isAccountant);
         document.getElementById("stockReportCard").hidden = false;
         document.getElementById("stockReportDateFilter").hidden = Boolean(isSales);
@@ -977,7 +984,8 @@
             api("/api/quotes"),
             api("/api/invoices"),
             api("/api/deliveries"),
-            api("/api/reports/sales?from=" + todayIso().slice(0, 7) + "-01&to=" + todayIso())
+            api("/api/reports/sales?from=" + todayIso().slice(0, 7) + "-01&to=" + todayIso()),
+            api("/api/stock/movements")
           ]);
           renderDashboard(results[0], document.getElementById("periodFilter").value);
           products = results[1];
@@ -987,6 +995,8 @@
           renderInvoices(results[4]);
           renderDeliveries(results[5]);
           renderCustomers(results[4]);
+          renderDashboardLowStock();
+          renderDashboardActivity(results[7]);
           return;
         }
         if (currentUser.role === "store") {
@@ -1066,9 +1076,14 @@
         const results = await Promise.all([
           api("/api/invoices"),
           api("/api/accounting/payments"),
-          api("/api/accounting/customer-balances")
+          api("/api/accounting/customer-balances"),
+          api("/api/dashboard")
         ]);
-        renderInvoices(results[0]);
+        renderInvoices(results[0], false, true);
+        document.getElementById("accountingOutstandingValue").textContent = money(results[3].outstanding);
+        document.getElementById("accountingOpenInvoices").textContent = results[3].outstandingCount + " ใบแจ้งหนี้";
+        document.getElementById("accountingPaidTotal").textContent = money(results[3].paid);
+        document.getElementById("accountingOverdueCount").textContent = results[3].overdueInvoices + " ใบ";
         const paymentBody = document.getElementById("accountingPaymentsBody");
         paymentBody.replaceChildren();
         const methods = { cash: "เงินสด", transfer: "โอนเงิน", cheque: "เช็ค", other: "อื่น ๆ" };
@@ -1604,13 +1619,25 @@
           document.getElementById("productDialog").showModal();
           return;
         }
-        const remove = event.target.closest("[data-product-delete]");
-        if (!remove) return;
-        const row = remove.closest("tr");
+        const deactivate = event.target.closest("[data-product-deactivate]");
+        if (deactivate) {
+          const row = deactivate.closest("tr");
+          const product = products[Number(row.dataset.index)];
+          if (!window.confirm("ปิดใช้งานสินค้า " + product.name + " ใช่หรือไม่?")) return;
+          api("/api/products/" + product.id + "/deactivate", { method: "POST", body: {} })
+            .then(refreshAll).catch(showError);
+          return;
+        }
+        const deleteButton = event.target.closest("[data-product-delete]");
+        if (!deleteButton) return;
+        const row = deleteButton.closest("tr");
         const product = products[Number(row.dataset.index)];
-        if (!window.confirm("ปิดใช้งานสินค้า " + product.name + " ใช่หรือไม่?")) return;
+        if (!window.confirm("ลบสินค้า " + product.name + " อย่างถาวรหรือไม่? ลบได้เฉพาะสินค้าที่ไม่มีประวัติและไม่มีสต็อกคงเหลือ")) return;
         api("/api/products/" + product.id, { method: "DELETE", body: {} })
-          .then(refreshAll).catch(showError);
+          .then(async function () {
+            await refreshAll();
+            showToast("ลบสินค้าเรียบร้อยแล้ว");
+          }).catch(showError);
       });
       document.getElementById("productForm").addEventListener("submit", function (event) {
         event.preventDefault();
@@ -1914,9 +1941,14 @@
       document.getElementById("applyReport").addEventListener("click", function () {
         refreshReports().then(function () { showToast("อัปเดตรายงานแล้ว"); }).catch(showError);
       });
-      document.getElementById("exportReport").addEventListener("click", function () {
-        showToast("เตรียมส่งออกรายงานเป็น PDF");
-        printView("print-report");
+      document.getElementById("exportReport").addEventListener("click", async function () {
+        try {
+          await refreshReports();
+          showToast("เตรียมส่งออกรายงานเป็น PDF");
+          printView("print-report");
+        } catch (error) {
+          showError(error);
+        }
       });
       document.getElementById("stockDateReport").addEventListener("click", function () {
         document.getElementById("stockAsOf").value = todayIso();
